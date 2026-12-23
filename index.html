@@ -3307,6 +3307,7 @@
           if (honey && honey.value.trim()) { return; }
 
           message.hidden = true;
+          success.hidden = true;
 
           var lines = ['[도큐원 견적·상담 요청]', '성함: ' + name, '연락처: ' + phone];
           if (email) lines.push('이메일: ' + email);
