@@ -3334,11 +3334,21 @@
 
           setSending(true);
 
-          fetch(formEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-          }).then(function (res) {
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timer = controller ? window.setTimeout(function () { controller.abort(); }, 20000) : 0;
+          var request;
+          try {
+            request = fetch(formEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: controller ? controller.signal : undefined
+            });
+          } catch (err) {
+            request = Promise.reject(err);
+          }
+
+          request.then(function (res) {
             return res.text().then(function (text) {
               var data = null;
               try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
@@ -3359,6 +3369,7 @@
           }).catch(function () {
             showFallback(name, summary, subject, '');
           }).then(function () {
+            if (timer) window.clearTimeout(timer);
             setSending(false);
           });
         });
