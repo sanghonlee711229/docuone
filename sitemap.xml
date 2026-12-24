@@ -1,33 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://docuone.kr/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/" />
   </url>
   <url>
     <loc>https://docuone.kr/apostille.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/apostille.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/apostille.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/apostille.html" />
   </url>
   <url>
     <loc>https://docuone.kr/embassy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/embassy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/embassy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/embassy.html" />
   </url>
   <url>
     <loc>https://docuone.kr/notarization.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/notarization.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/notarization.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/notarization.html" />
   </url>
   <url>
     <loc>https://docuone.kr/admin-docs.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/admin-docs.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/admin-docs.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/admin-docs.html" />
+  </url>
+  <url>
+    <loc>https://docuone.kr/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/" />
+  </url>
+  <url>
+    <loc>https://docuone.kr/en/apostille.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/apostille.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/apostille.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/apostille.html" />
+  </url>
+  <url>
+    <loc>https://docuone.kr/en/embassy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/embassy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/embassy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/embassy.html" />
+  </url>
+  <url>
+    <loc>https://docuone.kr/en/notarization.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/notarization.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/notarization.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/notarization.html" />
+  </url>
+  <url>
+    <loc>https://docuone.kr/en/admin-docs.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://docuone.kr/admin-docs.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://docuone.kr/en/admin-docs.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docuone.kr/admin-docs.html" />
   </url>
 </urlset>
