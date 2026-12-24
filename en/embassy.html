@@ -2352,12 +2352,24 @@
       }
       .nav a.nav-lang:hover { background: var(--gold-soft); }
     }
-
-
-    /* English navigation fit for mid-width desktop */
-    @media (min-width: 920px) and (max-width: 1040px) {
+    @media (min-width: 920px) and (max-width: 1250px) {
       .nav a { padding: 8px 9px; font-size: 13.5px; }
-      .nav a.nav-cta { padding: 9px 12px; font-size: 13px; }
+      .nav a.nav-cta { padding: 9px 12px; font-size: 13.5px; }
+      .nav a.nav-call { padding: 8px 9px; font-size: 12.5px; }
+      .nav a.nav-lang { padding: 6px 9px; font-size: 12px; min-height: 34px; }
+    }
+
+
+    /* English navigation fit on desktop widths */
+    @media (min-width: 920px) {
+      .nav a { padding: 8px 10px; font-size: 14px; }
+      .nav a.nav-cta { padding: 9px 14px; font-size: 13.5px; }
+      .nav a.nav-call { padding: 8px 10px; font-size: 13px; }
+      .nav a.nav-lang { padding: 6px 10px; font-size: 12px; min-height: 34px; }
+    }
+    @media (min-width: 920px) and (max-width: 1120px) {
+      .nav a { padding: 8px 8px; font-size: 13.5px; }
+      .nav a.nav-cta { padding: 9px 11px; font-size: 13px; }
     }
 
   </style>
