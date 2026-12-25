@@ -396,9 +396,14 @@
 
     .nav a.active::after { content: ""; }
 
-    .nav-call {
+    .nav a.nav-call {
       display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
+    .nav a.nav-call svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     .menu-toggle {
       display: inline-flex;
@@ -476,6 +481,10 @@
       font-weight: 700;
     }
     .nav a.nav-cta:hover { background: var(--emerald-2); color: #FFFFFF; }
+    .nav a.nav-call {
+      display: inline-flex;
+      color: var(--accent-text);
+    }
 
     @media (min-width: 760px) and (max-width: 919px) {
       .nav {
@@ -519,10 +528,11 @@
         font-size: 14px;
         min-height: 42px;
       }
+      .nav a.nav-call { display: none; }
     }
 
     @media (min-width: 1120px) {
-      .nav-call {
+      .nav a.nav-call {
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -533,10 +543,11 @@
         color: var(--outline-text);
         font-size: 13.5px;
         font-weight: 700;
+        letter-spacing: normal;
         text-decoration: none;
         white-space: nowrap;
       }
-      .nav-call svg { width: 15px; height: 15px; }
+      .nav a.nav-call svg { width: 15px; height: 15px; flex-shrink: 0; }
     }
 
     /* ───────── Buttons ───────── */
@@ -2331,26 +2342,42 @@
     .doc-tags { margin: 0; }
 
     /* ───────── Language switch (KO | EN) ───────── */
-    .nav a.nav-lang { gap: 5px; font-size: 15px; letter-spacing: 0.03em; }
-    .nav a.nav-lang .lang-cur { color: var(--text); font-weight: 800; }
-    .nav a.nav-lang .lang-alt { color: var(--muted); font-weight: 600; }
-    .nav a.nav-lang .lang-sep { color: var(--border); font-weight: 400; }
+    .nav-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+      padding: 7px 11px;
+      min-height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .nav-lang .lang-cur { color: var(--text); font-weight: 800; }
+    .nav-lang .lang-alt { color: var(--muted); font-weight: 600; }
+    .nav-lang .lang-sep { color: var(--border); font-weight: 400; }
+    .nav-lang:hover { background: var(--gold-soft); }
+    @media (max-width: 380px) {
+      .nav-inner { gap: 8px; }
+      .nav-lang { padding: 6px 8px; font-size: 12.5px; letter-spacing: 0.02em; }
+    }
     @media (min-width: 920px) {
-      .nav a.nav-lang {
-        margin-left: 4px;
-        padding: 7px 11px;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        font-size: 12.5px;
-        min-height: 36px;
-      }
-      .nav a.nav-lang:hover { background: var(--gold-soft); }
+      .nav-inner { gap: 6px; }
+      .brand { order: 1; }
+      .nav { order: 2; margin-left: auto; }
+      .nav-lang { order: 3; margin-left: 4px; padding: 7px 11px; font-size: 12.5px; min-height: 36px; }
     }
     @media (min-width: 920px) and (max-width: 1250px) {
       .nav a { padding: 8px 9px; font-size: 13.5px; }
       .nav a.nav-cta { padding: 9px 12px; font-size: 13.5px; }
       .nav a.nav-call { padding: 8px 9px; font-size: 12.5px; }
-      .nav a.nav-lang { padding: 6px 9px; font-size: 12px; min-height: 34px; }
+      .nav-lang { padding: 6px 9px; font-size: 12px; min-height: 34px; }
     }
   </style>
 </head>
@@ -2366,6 +2393,8 @@
           <span>DocuOne</span>
         </span>
       </a>
+
+      <a class="nav-lang" href="/en/notarization.html" hreflang="en" lang="en" aria-label="View this page in English"><span class="lang-cur">KO</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-alt">EN</span></a>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav">
         <span></span>
@@ -2385,7 +2414,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
           010-2368-6857
         </a>
-        <a class="nav-lang" href="/en/notarization.html" hreflang="en" lang="en" aria-label="View this page in English"><span class="lang-cur">KO</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-alt">EN</span></a>
         <a class="nav-cta" href="/#contact">상담·견적 문의</a>
       </nav>
     </div>
