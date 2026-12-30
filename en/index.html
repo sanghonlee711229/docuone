@@ -296,6 +296,7 @@
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: clip;
     }
 
     [hidden] { display: none !important; }
@@ -477,8 +478,8 @@
     .nav {
       position: absolute;
       top: 100%;
-      left: -20px;
-      right: -20px;
+      left: 0;
+      right: 0;
       flex-direction: column;
       align-items: stretch;
       gap: 0;
@@ -527,8 +528,8 @@
 
     @media (min-width: 760px) and (max-width: 919px) {
       .nav {
-        left: -32px;
-        right: -32px;
+        left: 0;
+        right: 0;
         padding-left: 32px;
         padding-right: 32px;
       }
@@ -1353,7 +1354,7 @@
     }
 
     @media (min-width: 960px) {
-      .about-grid { grid-template-columns: 0.96fr 1.04fr; gap: 22px; }
+      .about-grid { max-width: 820px; margin: 0 auto; }
     }
 
     .about-letter {
@@ -2369,18 +2370,17 @@
       color: rgba(233, 238, 234, 0.55);
     }
 
-    /* ───────── Mobile quick bar ───────── */
-    .mobile-bar {
+    /* ───────── 간편 문의 도크 (모바일 하단 고정 바 · 데스크톱 우하단) ───────── */
+    .contact-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 45;
+      z-index: 46;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 10px;
-      padding: 8px 14px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       background: var(--bar-bg);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
@@ -2388,38 +2388,260 @@
       box-shadow: 0 -8px 24px rgba(24, 32, 34, 0.09);
     }
 
-    .bar-btn {
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px 4px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .dock-btn:active { transform: translateY(1px); }
+    .dock-btn svg { width: 18px; height: 18px; flex: none; }
+
+    .dock-sms,
+    .dock-call {
+      border-color: var(--outline-border);
+      background: var(--surface);
+      color: var(--outline-text);
+    }
+    .dock-sms:hover,
+    .dock-call:hover { background: var(--gold-soft); }
+
+    .dock-kakao {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: #FEE500;
+      color: #1E1E1E;
+    }
+    .dock-kakao:hover { background: #F6DC00; }
+
+    @media (max-width: 359px) {
+      .dock-btn { font-size: 12.5px; gap: 4px; }
+      .dock-btn svg { width: 15px; height: 15px; }
+    }
+
+    @media (min-width: 760px) {
+      .contact-dock {
+        left: auto;
+        right: 22px;
+        bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .dock-btn {
+        min-height: 46px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        box-shadow: 0 10px 24px rgba(24, 32, 34, 0.18);
+      }
+      .dock-kakao { order: -1; }
+    }
+
+    @media (max-width: 759px) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    }
+
+    /* ───────── 상담 폼 위 빠른 연결 한 줄 ───────── */
+    .quick-connect {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+    .qc-label {
+      flex: none;
+      margin-right: 2px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+    }
+    .qc-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 48px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .bar-btn svg { width: 17px; height: 17px; }
-
-    .bar-call {
+      min-height: 44px;
+      padding: 9px 16px;
       border: 1px solid var(--outline-border);
+      border-radius: 999px;
       background: var(--surface);
       color: var(--outline-text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
     }
+    .qc-btn:hover { background: var(--gold-soft); }
+    .qc-btn svg { width: 16px; height: 16px; flex: none; }
+    .qc-kakao {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: #FEE500;
+      color: #1E1E1E;
+    }
+    .qc-kakao:hover { background: #F6DC00; }
 
-    .bar-quote {
-      background: var(--emerald);
-      color: #FFFFFF;
+    /* ───────── 카톡 준비 중 안내 모달 ───────── */
+    body.modal-open { overflow: hidden; }
+    .kakao-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
+    .kakao-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 18, 15, 0.56);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .kakao-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      padding: 26px 22px 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+    .kakao-dialog:focus { outline: none; }
+    .kakao-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .kakao-close:hover { background: var(--gold-soft); }
+    .kakao-close svg { width: 18px; height: 18px; }
+    .kakao-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #FEE500;
+      color: #1E1E1E;
+    }
+    .kakao-icon svg { width: 30px; height: 30px; }
+    .kakao-dialog h3 {
+      margin: 0 0 8px;
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .kakao-dialog p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .kakao-dialog p strong { color: var(--text); }
+    .kakao-phone {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--paper-deep);
+    }
+    .kakao-phone span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+    .kakao-phone strong { font-size: 18px; letter-spacing: 0.01em; color: var(--text); }
+    .kakao-copy {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--outline-border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--outline-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kakao-copy:hover { background: var(--gold-soft); }
+    .kakao-copy.is-copied { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+    .kakao-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .kakao-actions .btn { min-height: 48px; padding: 12px 10px; font-size: 14.5px; }
 
-    @media (min-width: 760px) {
-      .mobile-bar { display: none; }
+    /* ───────── 토스트 ───────── */
+    .docuone-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      z-index: 95;
+      max-width: calc(100vw - 32px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: var(--paper);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-
-    @media (max-width: 759px) {
-      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-    }
+    .docuone-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 760px) { .docuone-toast { bottom: 26px; } }
 
     /* ───────── Reveal (JS가 켤 때만) ───────── */
     .will-reveal {
@@ -2511,6 +2733,290 @@
     }
 
 
+    /* ───────── 국가·서류 빠른 찾기 (#quick-finder) ───────── */
+    .qf-head { max-width: 840px; margin-bottom: 22px; }
+    .qf-kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold-deep);
+    }
+    .qf-panel {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 760px) { .qf-panel { padding: 28px; } }
+
+    .qf-search-wrap { position: relative; display: flex; align-items: center; }
+    .qf-search-icon {
+      position: absolute;
+      left: 16px;
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .qf-search {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 52px 14px 48px;
+      border: 1.5px solid var(--outline-border);
+      border-radius: 14px;
+      background: var(--field-bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .qf-search::placeholder { color: var(--muted); font-size: 14.5px; opacity: 0.9; }
+    .qf-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .qf-search:focus {
+      outline: none;
+      border-color: var(--emerald-3);
+      box-shadow: 0 0 0 4px rgba(20, 69, 47, 0.14);
+    }
+    @media (prefers-color-scheme: dark) {
+      .qf-search:focus { box-shadow: 0 0 0 4px rgba(159, 211, 181, 0.18); }
+    }
+    .qf-clear {
+      position: absolute;
+      right: 9px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--paper-deep);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .qf-clear:hover { color: var(--text); }
+    .qf-clear svg { width: 14px; height: 14px; }
+
+    .qf-group { margin-top: 18px; }
+    .qf-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+    }
+    .qf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .qf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qf-chip:hover { border-color: var(--outline-border); background: var(--gold-soft); }
+    .qf-chip[aria-pressed="true"] {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(20, 69, 47, 0.22);
+    }
+    .qf-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--emerald-3); }
+    .qf-chip-dot.is-embassy { background: var(--gold); }
+    .qf-chip-dot.is-pending { background: #D98A1C; }
+    .qf-chip[aria-pressed="true"] .qf-chip-dot { background: #F1D79B; }
+
+    .qf-results {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+    .qf-overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .qf-overview-head strong {
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .qf-overview-head span { font-size: 13px; color: var(--muted); }
+    .qf-overview { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 700px) { .qf-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .qf-ov {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: 100%;
+      padding: 12px 14px;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qf-ov:hover { border-color: var(--outline-border); background: var(--gold-soft); box-shadow: var(--shadow-sm); }
+    .qf-ov-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .qf-ov-top strong { font-size: 15.5px; font-weight: 800; }
+    .qf-ov-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+    .qf-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .qf-b-apostille { background: var(--emerald); color: #FFFFFF; }
+    .qf-b-embassy { background: var(--gold-soft); color: var(--gold-deep); border-color: rgba(196, 164, 106, 0.45); }
+    .qf-b-pending { background: #FFF1D6; color: #7A4E0C; border-color: rgba(122, 78, 12, 0.22); }
+    .qf-b-soft { background: var(--paper-deep); color: var(--muted); border-color: var(--border); }
+    .qf-b-doc { background: var(--chip-bg); color: var(--chip-text); border-color: var(--chip-border); }
+
+    .qf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+    }
+    .qf-count { font-size: 13px; font-weight: 700; color: var(--accent-text); }
+    .qf-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      color: var(--accent-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .qf-cards { display: grid; gap: 14px; }
+    .qf-card {
+      padding: 18px 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    @media (min-width: 760px) { .qf-card { padding: 24px 26px 22px; } }
+    .qf-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .qf-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    @media (min-width: 760px) { .qf-card h3 { font-size: 23px; } }
+    .qf-sub { margin: 0 0 4px; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
+    .qf-block { margin-top: 16px; }
+    .qf-block h4 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--gold-deep);
+    }
+    .qf-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .qf-path li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .qf-path .num {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #F8F3E4;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .qf-guides { display: grid; gap: 8px; }
+    .qf-guide {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .qf-guide:hover { border-color: var(--outline-border); background: var(--gold-soft); }
+    .qf-guide-tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-deep); }
+    .qf-guide-title { flex: 1 1 auto; min-width: 0; }
+    .qf-guide svg { flex: none; width: 16px; height: 16px; color: var(--accent-text); }
+    .qf-docnote {
+      margin: 14px 0 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+    .qf-docnote strong { color: var(--gold-deep); margin-right: 4px; }
+    .qf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .qf-actions .btn { flex: 1 1 230px; min-height: 50px; }
+    @media (min-width: 700px) { .qf-actions .btn { flex: 0 1 auto; } }
+    .qf-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.68; color: var(--muted); }
+    .qf-empty { padding: 8px 2px 4px; }
+    .qf-empty h3 { margin: 0 0 6px; font-family: 'Hahmlet', 'Pretendard', serif; font-size: 18px; color: var(--text); }
+    .qf-empty p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .qf-footnote { margin: 14px 2px 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
     /* English navigation fit on desktop widths */
     @media (min-width: 920px) {
       .nav a { padding: 8px 10px; font-size: 14px; }
@@ -2622,6 +3128,41 @@
             <img src="../logo-seal.png" alt="" class="dossier-stamp" width="58" height="58" />
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="quick-finder" aria-labelledby="qfTitle">
+      <div class="container">
+        <div class="section-head qf-head" data-reveal>
+          <span class="qf-kicker">QUICK FINDER</span>
+          <h2 id="qfTitle">Find by country · document</h2>
+          <p>Choose the country you're submitting to and the document type, and we'll show you the authentication method and preparation steps right away. You can also type “Vietnam” or “criminal record” in the search box.</p>
+        </div>
+
+        <div class="qf-panel" data-reveal>
+          <div class="qf-search-wrap">
+            <svg class="qf-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="qfSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Search by country or document</label>
+            <input id="qfSearch" class="qf-search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search country or document (e.g., Vietnam, Thailand, criminal record, diploma)" />
+            <button class="qf-clear" id="qfClear" type="button" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+
+          <div class="qf-group">
+            <span class="qf-label" id="qfCountryLabel">Common countries</span>
+            <div class="qf-chips" id="qfCountryChips" role="group" aria-labelledby="qfCountryLabel"></div>
+          </div>
+
+          <div class="qf-group">
+            <span class="qf-label" id="qfDocLabel">Document type</span>
+            <div class="qf-chips" id="qfDocChips" role="group" aria-labelledby="qfDocLabel"></div>
+          </div>
+
+          <div class="qf-results" id="qfResults" aria-live="polite"></div>
+        </div>
+
+        <p class="qf-footnote">※ Rules such as Thailand's apostille entry into force (28 February 2027) are current as of 30 December 2026. Fees and processing time vary by document and receiving authority; we'll confirm them at consultation.</p>
       </div>
     </section>
 
@@ -2873,20 +3414,7 @@
 
     <section class="section section-alt" id="about">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2>The Person Behind DocuOne</h2>
-          <p>In document work, experience makes all the difference — who handles your case shapes the result.</p>
-        </div>
-
         <div class="about-grid">
-          <div class="about-letter" data-reveal>
-            <img src="../logo-seal.png" alt="" class="letter-seal" width="62" height="62" />
-            <blockquote>“A document is just a sheet of paper — but inside it is a plan someone truly wants to make real.”</blockquote>
-            <p>Studying abroad, starting a job, launching a business overseas, inviting family. To make sure your documents never get held up at submission, DocuOne is a document agency first and foremost — not just a translation company. Of course, we translate, too.</p>
-            <p>Drawing on nearly 20 years dedicated to document work, one person takes responsibility from the initial review before submission to final delivery.</p>
-            <p class="sign">DocuOne Founder<strong>Sang Hon Lee</strong></p>
-          </div>
-
           <div class="about-side">
             <article class="profile-card" data-reveal>
               <div class="profile-head">
@@ -3044,6 +3572,22 @@
         <div class="section-head" data-reveal>
           <h2>Online Quote &amp; Consultation Request</h2>
           <p>Just leave the document you need and where you're submitting it. We'll confirm availability, cost, and the expected timeline.</p>
+        </div>
+
+        <div class="quick-connect" data-reveal role="group" aria-label="Quick contact">
+          <span class="qc-label">Quick contact</span>
+          <a class="qc-btn js-qf-default-sms" href="sms:+821023686857">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            Text us
+          </a>
+          <a class="qc-btn" href="tel:+821023686857">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            Call us
+          </a>
+          <button class="qc-btn qc-kakao js-kakao-open" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.3L4.9 21l4.2-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+            KakaoTalk (soon)
+          </button>
         </div>
 
         <div class="contact-grid">
@@ -3302,17 +3846,60 @@
     </div>
   </footer>
 
-  <nav class="mobile-bar" aria-label="Quick contact">
-    <a class="bar-btn bar-call" href="tel:+821023686857">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-      Call Us
+  <nav class="contact-dock" aria-label="Quick contact">
+    <a class="dock-btn dock-sms js-qf-default-sms" href="sms:+821023686857">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+      Text us
     </a>
-    <a class="bar-btn bar-quote" href="#contact">Get a Quote</a>
+    <a class="dock-btn dock-call" href="tel:+821023686857">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Call us
+    </a>
+    <button class="dock-btn dock-kakao js-kakao-open" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.3L4.9 21l4.2-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+      KakaoTalk
+    </button>
   </nav>
+
+  <div class="kakao-modal" id="kakaoModal" hidden>
+    <div class="kakao-backdrop" data-kakao-close></div>
+    <div class="kakao-dialog" id="kakaoDialog" role="dialog" aria-modal="true" aria-labelledby="kakaoTitle" aria-describedby="kakaoDesc" tabindex="-1">
+      <button class="kakao-close" type="button" data-kakao-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="kakao-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.3L4.9 21l4.2-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+      </div>
+      <h3 id="kakaoTitle">KakaoTalk channel coming soon</h3>
+      <p id="kakaoDesc">We're preparing our KakaoTalk chat channel.<br />For now, <strong>text or call</strong> us and we'll reply right away!</p>
+      <div class="kakao-phone">
+        <span>Text · Call</span>
+        <strong>+82-10-2368-6857</strong>
+        <button type="button" class="kakao-copy" id="kakaoCopy" data-copy="+82-10-2368-6857" data-copied="Phone number copied" data-failed="Press and hold to copy">Copy number</button>
+      </div>
+      <div class="kakao-actions">
+        <a class="btn btn-emerald js-qf-default-sms" href="sms:+821023686857">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+          Text us
+        </a>
+        <a class="btn btn-outline" href="tel:+821023686857">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Call us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="docuone-toast" id="docuoneToast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
+
+      /* ── Quick contact settings ──
+         When the KakaoTalk channel (or open chat) opens, put its URL in KAKAO_CHAT_URL
+         and every KakaoTalk button will open that link instead of the coming-soon modal. */
+      const KAKAO_CHAT_URL = "";
 
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -3598,6 +4185,7 @@
         var show = function (ok) {
           btn.textContent = ok ? (btn.getAttribute('data-copied') || label) : (btn.getAttribute('data-failed') || label);
           btn.classList.toggle('is-copied', ok);
+          qfToast(ok ? 'Copied.' : 'Could not copy. Please press and hold to copy.');
           window.clearTimeout(timer);
           timer = window.setTimeout(function () {
             btn.textContent = label;
@@ -3626,6 +4214,558 @@
             fallbackCopy(text);
           }
         });
+      });
+
+      /* ══════════════════════════════════════════════════════════════
+         Quick finder (#quick-finder) + quick contact (KakaoTalk · text · call)
+         · When the KakaoTalk channel opens, put its URL in KAKAO_CHAT_URL above.
+         · Tistory guides use only docuone.tistory.com/1 ~ /9.
+         ══════════════════════════════════════════════════════════════ */
+      var QF_SMS_NUMBER = "+821023686857";
+      var QF_DEFAULT_SMS = "Hello, I'd like to ask DocuOne about a document.\nCountry: \nDocument: ";
+
+      var QF_GUIDES = {
+        1: { title: "Why hand your overseas document errands to DocuOne from the start?", url: "https://docuone.tistory.com/1#english-summary" },
+        2: { title: "Apostille vs embassy legalization (consular confirmation): which one applies to you?", url: "https://docuone.tistory.com/2#english-summary" },
+        3: { title: "Criminal record certificate for use abroad: how to prepare an apostille or embassy legalization, and 4 common reasons for rejection", url: "https://docuone.tistory.com/3#english-summary" },
+        4: { title: "Notarized translation vs. notarial certification (private document attestation): what to check before submitting abroad", url: "https://docuone.tistory.com/4#english-summary" },
+        5: { title: "Vietnam embassy legalization became apostille on 11 September 2026: checklist for employment, marriage, and company documents", url: "https://docuone.tistory.com/5#english-summary" },
+        6: { title: "English certificates of family relations, marriage and basic records: notarized translation and apostille checklist", url: "https://docuone.tistory.com/6#english-summary" },
+        7: { title: "Graduation certificate and transcript apostille and embassy legalization: a checklist to avoid rejection for study or work abroad", url: "https://docuone.tistory.com/7#english-summary" },
+        8: { title: "Thailand embassy legalization (consular confirmation) vs apostille: a checklist before and after 28 February 2027", url: "https://docuone.tistory.com/8#english-summary" },
+        9: { title: "China apostille and notarized translation: a complete guide — checklist for work, study, visa and corporate documents", url: "https://docuone.tistory.com/9#english-summary" }
+      };
+
+      var QF_APOSTILLE_ROUTE = [
+        "Public documents → Overseas Koreans Agency apostille / Notarized documents → Ministry of Justice apostille",
+        "With the apostille, submit directly — no embassy legalization needed"
+      ];
+
+      var QF_COUNTRIES = [
+        { id: "us", name: "United States", badges: [["Apostille", "apostille"]], short: "Public docs: Overseas Koreans Agency · Notarized docs: Ministry of Justice",
+          summary: "An Apostille Convention country. Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["united states", "usa", "u.s.", "us", "america", "american"] },
+
+        { id: "cn", name: "China", badges: [["Apostille", "apostille"], ["In force 7 Nov 2023", "soft"]], short: "In force 7 Nov 2023 · Public docs: Overseas Koreans Agency",
+          summary: "An Apostille Convention country (in force 7 November 2023). Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice. Our China guide covers work (Z), study (X), marriage and corporate documents, Chinese translation rules and the six-month criminal record window.",
+          route: QF_APOSTILLE_ROUTE, guides: [9, 2],
+          keywords: ["china", "chinese", "beijing", "shanghai", "prc"] },
+
+        { id: "vn", name: "Vietnam", badges: [["Apostille", "apostille"], ["In force 11 Sep 2026", "soft"]], short: "One apostille for public documents",
+          summary: "An Apostille Convention country (in force 11 September 2026). Public documents are submitted with a single apostille; only unnotarized private documents and certain trade documents still need Vietnamese Embassy confirmation.",
+          route: [
+            "Public documents → one apostille is enough (in force 11 September 2026)",
+            "Only unnotarized private documents and certain trade documents need the Vietnamese Embassy in Korea"
+          ], guides: [5, 2],
+          keywords: ["vietnam", "vietnamese", "hanoi", "ho chi minh", "saigon"] },
+
+        { id: "th", name: "Thailand", badges: [["In force 28 Feb 2027", "pending"], ["Until then: embassy legalization", "embassy"]], short: "Until it takes effect: consular confirmation → Royal Thai Embassy",
+          summary: "Thailand joins the Apostille Convention on 28 February 2027. Until then, documents need consular confirmation from the Overseas Koreans Agency followed by consular confirmation from the Royal Thai Embassy in Korea.",
+          route: [
+            "Now (before 28 February 2027): Overseas Koreans Agency consular confirmation → Royal Thai Embassy consular confirmation",
+            "After 28 February 2027: Overseas Koreans Agency or Ministry of Justice apostille, with no embassy step"
+          ], guides: [8, 2],
+          keywords: ["thailand", "thai", "bangkok"] },
+
+        { id: "jp", name: "Japan", badges: [["Apostille", "apostille"]], short: "Public docs: Overseas Koreans Agency · Notarized docs: Ministry of Justice",
+          summary: "An Apostille Convention country. Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["japan", "japanese", "tokyo", "osaka"] },
+
+        { id: "ca", name: "Canada", badges: [["Apostille", "apostille"], ["In force 11 Jan 2024", "soft"]], short: "In force 11 Jan 2024 · Public docs: Overseas Koreans Agency",
+          summary: "An Apostille Convention country (in force 11 January 2024). Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["canada", "canadian", "toronto", "vancouver"] },
+
+        { id: "au", name: "Australia", badges: [["Apostille", "apostille"]], short: "Public docs: Overseas Koreans Agency · Notarized docs: Ministry of Justice",
+          summary: "An Apostille Convention country. Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["australia", "australian", "sydney", "melbourne"] },
+
+        { id: "ph", name: "Philippines", badges: [["Apostille", "apostille"]], short: "Public docs: Overseas Koreans Agency · Notarized docs: Ministry of Justice",
+          summary: "An Apostille Convention country. Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["philippines", "filipino", "manila"] },
+
+        { id: "de", name: "Germany", badges: [["Apostille", "apostille"]], short: "Public docs: Overseas Koreans Agency · Notarized docs: Ministry of Justice",
+          summary: "An Apostille Convention country. Public documents get an apostille from the Overseas Koreans Agency; notarized documents from the Ministry of Justice.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["germany", "german", "berlin", "frankfurt"] },
+
+        { id: "ae", name: "UAE (United Arab Emirates)", chip: "UAE", badges: [["Embassy legalization", "embassy"], ["Not a Convention country", "soft"]], short: "Overseas Koreans Agency consular confirmation → embassy legalization",
+          summary: "Not an Apostille Convention country. Get consular confirmation from the Overseas Koreans Agency, then legalization (consular confirmation) from the UAE Embassy in Korea before submitting.",
+          route: [
+            "Overseas Koreans Agency consular confirmation → UAE Embassy in Korea legalization (consular confirmation)",
+            "Not a Convention country, so embassy legalization applies instead of an apostille"
+          ], guides: [2],
+          keywords: ["uae", "united arab emirates", "emirates", "dubai", "abu dhabi"] }
+      ];
+
+      var QF_DOCS = [
+        { id: "family", name: "Family relations · marriage · basic certificate", chip: "Family relations certificate",
+          badge: ["Certificate", "doc"], guide: 6,
+          summary: "Core certificates proving birth, marriage and family relationships. If an English version is required, prepare an English certificate or add a notarized translation.",
+          prep: "Obtain a family relations, marriage or basic certificate (choose the English certificate or add notarized translation if English is required)",
+          steps: [
+            "Obtain a family relations, marriage or basic certificate (choose the English certificate or add notarized translation if English is required)",
+            "Convention countries: apostille. Non-Convention countries: Overseas Koreans Agency consular confirmation and embassy legalization",
+            "Check the format the receiving authority requires (detailed, English, etc.) before submitting"
+          ],
+          note: "The Supreme Court's English certificate is not a translation of the Korean family relations certificate — it is a new certificate covering only you, your parents, your spouse and your current marriage.",
+          keywords: ["family", "family relations", "marriage", "birth", "basic certificate", "english certificate", "relationship certificate"] },
+
+        { id: "school", name: "Graduation & transcript (elementary · middle · high school · university)", chip: "Diploma & transcript",
+          badge: ["Academic record", "doc"], guide: 7,
+          summary: "Elementary, middle and high school records get an e-Apostille; university records normally need notarization followed by a Ministry of Justice apostille.",
+          prep: "Elementary, middle and high school diplomas, enrollment certificates and middle/high school transcripts: e-Apostille from GOV.KR or NEIS",
+          steps: [
+            "Elementary, middle and high school diplomas, enrollment certificates and middle/high school transcripts: e-Apostille from GOV.KR or NEIS",
+            "National university records go to the Overseas Koreans Agency without notarization; private university records need notarization, then Ministry of Justice apostille",
+            "University records are not eligible for e-Apostille, so check the issuer's and receiver's rules first"
+          ],
+          keywords: ["diploma", "graduation", "graduation certificate", "transcript", "degree", "school", "university", "college", "academic record"] },
+
+        { id: "crime", name: "Criminal record certificate", chip: "Criminal record",
+          badge: ["Background check", "doc"], guide: 3,
+          summary: "A criminal record certificate used for employment, immigration or visa applications abroad.",
+          prep: "Obtain a criminal record certificate for submission overseas",
+          steps: [
+            "Obtain a criminal record certificate for submission overseas",
+            "As a public document: Overseas Koreans Agency apostille, or consular confirmation and embassy legalization",
+            "Check the validity window from the issue date required by the receiving authority before submitting"
+          ],
+          keywords: ["criminal", "criminal record", "criminal record certificate", "record", "police", "background", "identity"] },
+
+        { id: "notary", name: "Notarized translation · notarial certification", chip: "Notarized translation",
+          badge: ["Notarization", "doc"], guide: 4,
+          summary: "Notarized translation (comparing the original and the translation) and notarial certification (private document attestation) serve different purposes.",
+          prep: "Review the original, then professional translation",
+          steps: [
+            "Review the original, then professional translation",
+            "Choose the required form: notarized translation (original and translation compared) or notarial certification (private document attestation)",
+            "If a notarized document is needed, continue through to the Ministry of Justice apostille"
+          ],
+          keywords: ["notarized", "notarization", "notarized translation", "translation", "power of attorney", "contract", "attestation", "notarial certification"] },
+
+        { id: "compare", name: "Apostille vs embassy legalization compared", chip: "Apostille vs embassy legalization",
+          badge: ["Comparison", "doc"], guide: 2,
+          summary: "Check by country whether your document needs an apostille or embassy legalization.",
+          prep: "Confirm whether the destination country is an Apostille Convention country",
+          steps: [
+            "Confirm whether the destination country is an Apostille Convention country",
+            "Convention country: one apostille. Non-Convention country: Overseas Koreans Agency consular confirmation + embassy in Korea legalization",
+            "Check the issuing authority by document type (public document or notarized document)"
+          ],
+          keywords: ["apostille", "embassy", "consular", "consular confirmation", "comparison", "difference", "convention", "legalization"] },
+
+        { id: "biz", name: "Business · corporate · other administrative documents", chip: "Business & corporate docs",
+          badge: ["Corporate", "doc"], guide: 1,
+          summary: "Business and corporate administrative documents such as a certificate of business registration or corporate register extract.",
+          prep: "Obtain the required documents, such as a certificate of business registration or corporate register extract",
+          steps: [
+            "Obtain the required documents, such as a certificate of business registration or corporate register extract",
+            "Public documents go to the Overseas Koreans Agency; documents needing notarization are notarized first, then go to the Ministry of Justice",
+            "Follow the destination country's rules: apostille or embassy legalization"
+          ],
+          keywords: ["business", "business registration", "corporate", "company", "registration", "register", "administrative", "building register"] }
+      ];
+
+      QF_COUNTRIES.forEach(function (c) { c._hay = (c.name + " " + c.keywords.join(" ")).toLowerCase(); });
+      QF_DOCS.forEach(function (d) { d._hay = (d.name + " " + d.keywords.join(" ")).toLowerCase(); });
+
+      var QF_ICON_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      var QF_ICON_SMS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>';
+
+      function qfEsc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function qfClosest(el, sel) {
+        return el && el.closest ? el.closest(sel) : null;
+      }
+      function qfFindCountry(id) {
+        for (var i = 0; i < QF_COUNTRIES.length; i++) if (QF_COUNTRIES[i].id === id) return QF_COUNTRIES[i];
+        return null;
+      }
+      function qfFindDoc(id) {
+        for (var i = 0; i < QF_DOCS.length; i++) if (QF_DOCS[i].id === id) return QF_DOCS[i];
+        return null;
+      }
+      function qfSmsHref(body) {
+        return "sms:" + QF_SMS_NUMBER + "?body=" + encodeURIComponent(body);
+      }
+      function qfBadgeHTML(b) {
+        return '<span class="qf-badge qf-b-' + b[1] + '">' + qfEsc(b[0]) + '</span>';
+      }
+      function qfConditionLabel(country, doc) {
+        if (country && doc) return "[" + country.name + " / " + doc.name + "]";
+        if (country) return "[" + country.name + "]";
+        if (doc) return "[" + doc.name + "]";
+        return "[DocuOne]";
+      }
+
+      var QF_STATE = { country: null, doc: null, query: "" };
+
+      var qfSectionEl = document.getElementById('quick-finder');
+      var qfSearchInput = document.getElementById('qfSearch');
+      var qfClearBtn = document.getElementById('qfClear');
+      var qfCountryChipsEl = document.getElementById('qfCountryChips');
+      var qfDocChipsEl = document.getElementById('qfDocChips');
+      var qfResultsEl = document.getElementById('qfResults');
+
+      function qfStatusTone(c) {
+        for (var i = 0; i < c.badges.length; i++) {
+          if (c.badges[i][1] === 'pending') return 'is-pending';
+          if (c.badges[i][1] === 'embassy') return 'is-embassy';
+        }
+        return 'is-apostille';
+      }
+
+      function qfBuildChips() {
+        if (!qfCountryChipsEl || !qfDocChipsEl) return;
+        var h = '';
+        QF_COUNTRIES.forEach(function (c) {
+          h += '<button class="qf-chip" type="button" data-qf-country="' + c.id + '" aria-pressed="false">' +
+               '<span class="qf-chip-dot ' + qfStatusTone(c) + '" aria-hidden="true"></span>' + qfEsc(c.chip || c.name) + '</button>';
+        });
+        qfCountryChipsEl.innerHTML = h;
+        var d = '<button class="qf-chip" type="button" data-qf-doc="" aria-pressed="true">All</button>';
+        QF_DOCS.forEach(function (doc) {
+          d += '<button class="qf-chip" type="button" data-qf-doc="' + doc.id + '" aria-pressed="false">' + qfEsc(doc.chip || doc.name) + '</button>';
+        });
+        qfDocChipsEl.innerHTML = d;
+      }
+
+      function qfSyncChips() {
+        if (qfCountryChipsEl) {
+          Array.prototype.forEach.call(qfCountryChipsEl.querySelectorAll('[data-qf-country]'), function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-qf-country') === QF_STATE.country));
+          });
+        }
+        if (qfDocChipsEl) {
+          Array.prototype.forEach.call(qfDocChipsEl.querySelectorAll('[data-qf-doc]'), function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-qf-doc') === (QF_STATE.doc || '')));
+          });
+        }
+        if (qfClearBtn) qfClearBtn.hidden = !QF_STATE.query;
+      }
+
+      function qfCompute() {
+        var tokens = QF_STATE.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var res = { overview: false, empty: false, emptyReason: '', countries: [], docs: [] };
+
+        if (!tokens.length) {
+          if (!QF_STATE.country && !QF_STATE.doc) { res.overview = true; return res; }
+          res.countries = QF_STATE.country ? [qfFindCountry(QF_STATE.country)] : [];
+          res.docs = QF_STATE.doc ? [qfFindDoc(QF_STATE.doc)] : [];
+          return res;
+        }
+
+        var poolC = QF_STATE.country ? [qfFindCountry(QF_STATE.country)] : QF_COUNTRIES;
+        var poolD = QF_STATE.doc ? [qfFindDoc(QF_STATE.doc)] : QF_DOCS;
+        var cHits = poolC.filter(function (c) { return tokens.some(function (t) { return c._hay.indexOf(t) !== -1; }); });
+        var dHits = poolD.filter(function (d) { return tokens.some(function (t) { return d._hay.indexOf(t) !== -1; }); });
+        var missing = tokens.filter(function (t) {
+          return !QF_COUNTRIES.some(function (c) { return c._hay.indexOf(t) !== -1; }) &&
+                 !QF_DOCS.some(function (d) { return d._hay.indexOf(t) !== -1; });
+        });
+
+        if (missing.length || (cHits.length === 0 && dHits.length === 0)) {
+          res.empty = true;
+          res.emptyReason = missing.length ? 'search' : 'combo';
+          return res;
+        }
+
+        res.countries = QF_STATE.country ? [qfFindCountry(QF_STATE.country)] : cHits;
+        res.docs = QF_STATE.doc ? [qfFindDoc(QF_STATE.doc)] : dHits;
+        return res;
+      }
+
+      function qfOverviewHTML() {
+        var html = '<div class="qf-overview-head"><strong>Authentication method by country at a glance</strong><span>Select a country to see the preparation route and related guides.</span></div><div class="qf-overview">';
+        QF_COUNTRIES.forEach(function (c) {
+          html += '<button class="qf-ov" type="button" data-qf-country="' + c.id + '">' +
+            '<span class="qf-ov-top"><strong>' + qfEsc(c.name) + '</strong>' + c.badges.map(qfBadgeHTML).join('') + '</span>' +
+            '<span class="qf-ov-note">' + qfEsc(c.short) + '</span></button>';
+        });
+        html += '</div>';
+        return html;
+      }
+
+      function qfToolbarHTML(res) {
+        var parts = [];
+        var qtext = QF_STATE.query.trim();
+        if (qtext) parts.push("'" + qtext + "' search");
+        res.countries.forEach(function (c) { parts.push(c.name); });
+        res.docs.forEach(function (d) { parts.push(d.name); });
+        return '<div class="qf-toolbar"><span class="qf-count">Selected: ' + qfEsc(parts.join(' · ') || 'All') + '</span>' +
+          '<button class="qf-reset js-qf-reset" type="button">Reset filters</button></div>';
+      }
+
+      function qfCardHTML(country, doc) {
+        var badges = [];
+        if (country) country.badges.forEach(function (b) { badges.push(qfBadgeHTML(b)); });
+        if (doc) badges.push(qfBadgeHTML(doc.badge));
+
+        var title = (country && doc) ? country.name + ' · ' + doc.name : (country ? country.name + ' document authentication' : doc.name);
+        var sub = country ? country.summary : doc.summary;
+        var steps;
+        if (country && doc) steps = [doc.prep].concat(country.route);
+        else if (country) steps = country.route;
+        else steps = doc.steps;
+        steps = steps.slice(0, 4);
+
+        var guideIds = [];
+        if (doc) guideIds.push(doc.guide);
+        if (country) country.guides.forEach(function (g) { if (guideIds.indexOf(g) === -1) guideIds.push(g); });
+        if (!guideIds.length) guideIds = [2];
+
+        var label = qfConditionLabel(country, doc);
+        var smsBody = label + " — I'd like to ask about handling this document.";
+
+        var html = '';
+        html += '<article class="qf-card">';
+        html += '<div class="qf-badges">' + badges.join('') + '</div>';
+        html += '<h3>' + qfEsc(title) + '</h3>';
+        html += '<p class="qf-sub">' + qfEsc(sub) + '</p>';
+
+        html += '<div class="qf-block"><h4>Preparation route at a glance</h4><ol class="qf-path">';
+        steps.forEach(function (s, i) {
+          html += '<li><span class="num" aria-hidden="true">' + (i + 1) + '</span><span>' + qfEsc(s) + '</span></li>';
+        });
+        html += '</ol></div>';
+
+        if (doc && doc.note && country) {
+          html += '<p class="qf-docnote"><strong>Note</strong>' + qfEsc(doc.note) + '</p>';
+        }
+
+        html += '<div class="qf-block"><h4>Related DocuOne guides</h4><div class="qf-guides">';
+        guideIds.forEach(function (g) {
+          var guide = QF_GUIDES[g];
+          if (!guide) return;
+          html += '<a class="qf-guide" href="' + guide.url + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="qf-guide-tag">Tistory ' + g + '</span>' +
+            '<span class="qf-guide-title">' + qfEsc(guide.title) + '</span>' + QF_ICON_ARROW + '</a>';
+        });
+        html += '</div></div>';
+
+        html += '<div class="qf-actions">' +
+          '<button class="btn btn-emerald js-qf-consult" type="button" data-country-id="' + (country ? country.id : '') + '" data-doc-id="' + (doc ? doc.id : '') + '">Request a consultation for this</button>' +
+          '<a class="btn btn-outline js-qf-sms" href="' + qfSmsHref(smsBody) + '">' + QF_ICON_SMS + '<span>Ask by text message</span></a>' +
+          '</div>';
+        html += '<p class="qf-note">Fees and processing time vary by document, receiving authority and issuing agency schedules, so we confirm them precisely at consultation.</p>';
+        html += '</article>';
+        return html;
+      }
+
+      function qfEmptyHTML(reason) {
+        var msg = reason === 'combo'
+          ? 'No results match the selected country, document and search terms. Reset the filters and try again.'
+          : "'" + qfEsc(QF_STATE.query.trim()) + "' did not match any country or document. Try a country or document name such as 'Vietnam', 'Thailand', 'criminal record' or 'diploma'.";
+        return '<div class="qf-empty"><h3>No results found</h3><p>' + msg + '</p>' +
+          '<div class="qf-actions"><button class="btn btn-emerald js-qf-reset" type="button">Reset filters</button>' +
+          '<a class="btn btn-outline" href="' + qfSmsHref(QF_DEFAULT_SMS) + '">' + QF_ICON_SMS + '<span>Ask by text message</span></a></div></div>';
+      }
+
+      function qfRender() {
+        if (!qfResultsEl) return;
+        qfSyncChips();
+        var res = qfCompute();
+        var html = '';
+        if (res.overview) {
+          html = qfOverviewHTML();
+        } else if (res.empty) {
+          html = qfEmptyHTML(res.emptyReason);
+        } else {
+          html += qfToolbarHTML(res);
+          html += '<div class="qf-cards">';
+          if (res.countries.length === 1 && res.docs.length === 1) {
+            html += qfCardHTML(res.countries[0], res.docs[0]);
+          } else {
+            res.countries.forEach(function (c) { html += qfCardHTML(c, null); });
+            res.docs.forEach(function (d) { html += qfCardHTML(null, d); });
+          }
+          html += '</div>';
+        }
+        qfResultsEl.innerHTML = html;
+      }
+
+      function qfResetAll() {
+        QF_STATE.country = null;
+        QF_STATE.doc = null;
+        QF_STATE.query = '';
+        if (qfSearchInput) qfSearchInput.value = '';
+        qfRender();
+      }
+
+      function qfFlash(el) {
+        if (!el) return;
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+      }
+
+      function qfConsult(countryId, docId) {
+        var c = countryId ? qfFindCountry(countryId) : null;
+        var d = docId ? qfFindDoc(docId) : null;
+        var text = qfConditionLabel(c, d) + " — I'd like to ask about handling this document.";
+        var memoEl = document.getElementById('qMemo');
+        var targetEl = document.getElementById('qTarget');
+        if (memoEl && (!memoEl.value.trim() || memoEl.getAttribute('data-auto') === '1')) {
+          memoEl.value = text;
+          memoEl.setAttribute('data-auto', '1');
+          qfFlash(memoEl);
+        }
+        if (c && targetEl && (!targetEl.value.trim() || targetEl.getAttribute('data-auto') === '1')) {
+          targetEl.value = c.name;
+          targetEl.setAttribute('data-auto', '1');
+          qfFlash(targetEl);
+        } else if (!c && targetEl && targetEl.getAttribute('data-auto') === '1') {
+          targetEl.value = '';
+          targetEl.removeAttribute('data-auto');
+        }
+        var contactEl = document.getElementById('contact');
+        if (contactEl) contactEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        var nameEl = document.getElementById('qName');
+        if (nameEl) {
+          window.setTimeout(function () {
+            try { nameEl.focus({ preventScroll: true }); } catch (err) { nameEl.focus(); }
+          }, reduceMotion ? 0 : 550);
+        }
+      }
+
+      if (qfSectionEl) {
+        qfSectionEl.addEventListener('click', function (e) {
+          var cBtn = qfClosest(e.target, '[data-qf-country]');
+          if (cBtn && qfCountryChipsEl && qfCountryChipsEl.contains(cBtn)) {
+            var cid = cBtn.getAttribute('data-qf-country');
+            QF_STATE.country = (QF_STATE.country === cid) ? null : cid;
+            qfRender();
+            return;
+          }
+          if (cBtn) {
+            QF_STATE.country = cBtn.getAttribute('data-qf-country');
+            qfRender();
+            return;
+          }
+          var dBtn = qfClosest(e.target, '[data-qf-doc]');
+          if (dBtn && qfDocChipsEl && qfDocChipsEl.contains(dBtn)) {
+            var did = dBtn.getAttribute('data-qf-doc');
+            QF_STATE.doc = (did && QF_STATE.doc !== did) ? did : null;
+            qfRender();
+            return;
+          }
+          var rBtn = qfClosest(e.target, '.js-qf-reset');
+          if (rBtn) { qfResetAll(); return; }
+          var xBtn = qfClosest(e.target, '.js-qf-consult');
+          if (xBtn) {
+            qfConsult(xBtn.getAttribute('data-country-id'), xBtn.getAttribute('data-doc-id'));
+            return;
+          }
+        });
+      }
+
+      if (qfSearchInput) {
+        qfSearchInput.addEventListener('input', function () {
+          QF_STATE.query = qfSearchInput.value;
+          qfRender();
+        });
+        qfSearchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && qfSearchInput.value) {
+            e.preventDefault();
+            qfSearchInput.value = '';
+            QF_STATE.query = '';
+            qfRender();
+          }
+        });
+      }
+      if (qfClearBtn) {
+        qfClearBtn.addEventListener('click', function () {
+          if (qfSearchInput) { qfSearchInput.value = ''; qfSearchInput.focus(); }
+          QF_STATE.query = '';
+          qfRender();
+        });
+      }
+
+      ['qMemo', 'qTarget'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', function () { el.setAttribute('data-auto', '0'); });
+      });
+
+      qfBuildChips();
+      qfRender();
+
+      /* ── Toast ── */
+      var dockToast = document.getElementById('docuoneToast');
+      var dockToastTimer = 0;
+      function qfToast(text) {
+        if (!dockToast) return;
+        dockToast.textContent = text;
+        dockToast.classList.add('is-on');
+        window.clearTimeout(dockToastTimer);
+        dockToastTimer = window.setTimeout(function () { dockToast.classList.remove('is-on'); }, 2400);
+      }
+
+      /* ── KakaoTalk: if the URL is empty show a "coming soon" modal; if set, open it ── */
+      var kakaoModal = document.getElementById('kakaoModal');
+      var kakaoDialog = document.getElementById('kakaoDialog');
+      var kakaoReturnFocus = null;
+
+      function qfOpenKakao(trigger) {
+        if (KAKAO_CHAT_URL) {
+          window.open(KAKAO_CHAT_URL, '_blank', 'noopener');
+          return;
+        }
+        if (!kakaoModal) return;
+        kakaoReturnFocus = trigger || document.activeElement;
+        kakaoModal.hidden = false;
+        document.body.classList.add('modal-open');
+        window.setTimeout(function () {
+          if (kakaoDialog) { try { kakaoDialog.focus(); } catch (err) {} }
+        }, 0);
+      }
+      function qfCloseKakao() {
+        if (!kakaoModal || kakaoModal.hidden) return;
+        kakaoModal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (kakaoReturnFocus && kakaoReturnFocus.focus) {
+          try { kakaoReturnFocus.focus(); } catch (err) {}
+        }
+        kakaoReturnFocus = null;
+      }
+
+      document.addEventListener('click', function (e) {
+        var kb = qfClosest(e.target, '.js-kakao-open');
+        if (kb) { e.preventDefault(); qfOpenKakao(kb); }
+      });
+
+      if (kakaoModal) {
+        kakaoModal.addEventListener('click', function (e) {
+          if (qfClosest(e.target, '[data-kakao-close]')) qfCloseKakao();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (!kakaoModal || kakaoModal.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); qfCloseKakao(); return; }
+        if (e.key !== 'Tab') return;
+        var f = Array.prototype.slice.call(kakaoModal.querySelectorAll('button, a[href]')).filter(function (el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0];
+        var last = f[f.length - 1];
+        if (!kakaoModal.contains(document.activeElement)) {
+          e.preventDefault(); (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && (document.activeElement === first || document.activeElement === kakaoDialog)) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+
+      /* ── Pre-fill the default sms: links with the starter message ── */
+      Array.prototype.forEach.call(document.querySelectorAll('.js-qf-default-sms'), function (a) {
+        a.setAttribute('href', qfSmsHref(QF_DEFAULT_SMS));
       });
 
       /* ── Gentle reveal (only when JS is on, respects reduced motion) ── */

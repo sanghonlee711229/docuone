@@ -254,6 +254,7 @@
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: clip;
     }
 
     [hidden] { display: none !important; }
@@ -435,8 +436,8 @@
     .nav {
       position: absolute;
       top: 100%;
-      left: -20px;
-      right: -20px;
+      left: 0;
+      right: 0;
       flex-direction: column;
       align-items: stretch;
       gap: 0;
@@ -485,8 +486,8 @@
 
     @media (min-width: 760px) and (max-width: 919px) {
       .nav {
-        left: -32px;
-        right: -32px;
+        left: 0;
+        right: 0;
         padding-left: 32px;
         padding-right: 32px;
       }
@@ -1311,7 +1312,7 @@
     }
 
     @media (min-width: 960px) {
-      .about-grid { grid-template-columns: 0.96fr 1.04fr; gap: 22px; }
+      .about-grid { max-width: 820px; margin: 0 auto; }
     }
 
     .about-letter {
@@ -2327,18 +2328,17 @@
       color: rgba(233, 238, 234, 0.55);
     }
 
-    /* ───────── Mobile quick bar ───────── */
-    .mobile-bar {
+    /* ───────── 간편 문의 도크 (모바일 하단 고정 바 · 데스크톱 우하단) ───────── */
+    .contact-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 45;
+      z-index: 46;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 10px;
-      padding: 8px 14px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       background: var(--bar-bg);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
@@ -2346,38 +2346,260 @@
       box-shadow: 0 -8px 24px rgba(24, 32, 34, 0.09);
     }
 
-    .bar-btn {
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px 4px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .dock-btn:active { transform: translateY(1px); }
+    .dock-btn svg { width: 18px; height: 18px; flex: none; }
+
+    .dock-sms,
+    .dock-call {
+      border-color: var(--outline-border);
+      background: var(--surface);
+      color: var(--outline-text);
+    }
+    .dock-sms:hover,
+    .dock-call:hover { background: var(--gold-soft); }
+
+    .dock-kakao {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: #FEE500;
+      color: #1E1E1E;
+    }
+    .dock-kakao:hover { background: #F6DC00; }
+
+    @media (max-width: 359px) {
+      .dock-btn { font-size: 12.5px; gap: 4px; }
+      .dock-btn svg { width: 15px; height: 15px; }
+    }
+
+    @media (min-width: 760px) {
+      .contact-dock {
+        left: auto;
+        right: 22px;
+        bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .dock-btn {
+        min-height: 46px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        box-shadow: 0 10px 24px rgba(24, 32, 34, 0.18);
+      }
+      .dock-kakao { order: -1; }
+    }
+
+    @media (max-width: 759px) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    }
+
+    /* ───────── 상담 폼 위 빠른 연결 한 줄 ───────── */
+    .quick-connect {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+    .qc-label {
+      flex: none;
+      margin-right: 2px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+    }
+    .qc-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 48px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .bar-btn svg { width: 17px; height: 17px; }
-
-    .bar-call {
+      min-height: 44px;
+      padding: 9px 16px;
       border: 1px solid var(--outline-border);
+      border-radius: 999px;
       background: var(--surface);
       color: var(--outline-text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
     }
+    .qc-btn:hover { background: var(--gold-soft); }
+    .qc-btn svg { width: 16px; height: 16px; flex: none; }
+    .qc-kakao {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: #FEE500;
+      color: #1E1E1E;
+    }
+    .qc-kakao:hover { background: #F6DC00; }
 
-    .bar-quote {
-      background: var(--emerald);
-      color: #FFFFFF;
+    /* ───────── 카톡 준비 중 안내 모달 ───────── */
+    body.modal-open { overflow: hidden; }
+    .kakao-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
+    .kakao-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 18, 15, 0.56);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .kakao-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      padding: 26px 22px 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+    .kakao-dialog:focus { outline: none; }
+    .kakao-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .kakao-close:hover { background: var(--gold-soft); }
+    .kakao-close svg { width: 18px; height: 18px; }
+    .kakao-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #FEE500;
+      color: #1E1E1E;
+    }
+    .kakao-icon svg { width: 30px; height: 30px; }
+    .kakao-dialog h3 {
+      margin: 0 0 8px;
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .kakao-dialog p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .kakao-dialog p strong { color: var(--text); }
+    .kakao-phone {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--paper-deep);
+    }
+    .kakao-phone span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+    .kakao-phone strong { font-size: 18px; letter-spacing: 0.01em; color: var(--text); }
+    .kakao-copy {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--outline-border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--outline-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kakao-copy:hover { background: var(--gold-soft); }
+    .kakao-copy.is-copied { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+    .kakao-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .kakao-actions .btn { min-height: 48px; padding: 12px 10px; font-size: 14.5px; }
 
-    @media (min-width: 760px) {
-      .mobile-bar { display: none; }
+    /* ───────── 토스트 ───────── */
+    .docuone-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      z-index: 95;
+      max-width: calc(100vw - 32px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: var(--paper);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-
-    @media (max-width: 759px) {
-      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-    }
+    .docuone-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 760px) { .docuone-toast { bottom: 26px; } }
 
     /* ───────── Reveal (JS가 켤 때만) ───────── */
     .will-reveal {
@@ -2467,6 +2689,291 @@
       .nav a.nav-call { padding: 8px 9px; font-size: 12.5px; }
       .nav-lang { padding: 6px 9px; font-size: 12px; min-height: 34px; }
     }
+
+    /* ───────── 국가·서류 빠른 찾기 (#quick-finder) ───────── */
+    .qf-head { max-width: 840px; margin-bottom: 22px; }
+    .qf-kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold-deep);
+    }
+    .qf-panel {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 760px) { .qf-panel { padding: 28px; } }
+
+    .qf-search-wrap { position: relative; display: flex; align-items: center; }
+    .qf-search-icon {
+      position: absolute;
+      left: 16px;
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .qf-search {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 52px 14px 48px;
+      border: 1.5px solid var(--outline-border);
+      border-radius: 14px;
+      background: var(--field-bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .qf-search::placeholder { color: var(--muted); font-size: 14.5px; opacity: 0.9; }
+    .qf-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .qf-search:focus {
+      outline: none;
+      border-color: var(--emerald-3);
+      box-shadow: 0 0 0 4px rgba(20, 69, 47, 0.14);
+    }
+    @media (prefers-color-scheme: dark) {
+      .qf-search:focus { box-shadow: 0 0 0 4px rgba(159, 211, 181, 0.18); }
+    }
+    .qf-clear {
+      position: absolute;
+      right: 9px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--paper-deep);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .qf-clear:hover { color: var(--text); }
+    .qf-clear svg { width: 14px; height: 14px; }
+
+    .qf-group { margin-top: 18px; }
+    .qf-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+    }
+    .qf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .qf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qf-chip:hover { border-color: var(--outline-border); background: var(--gold-soft); }
+    .qf-chip[aria-pressed="true"] {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(20, 69, 47, 0.22);
+    }
+    .qf-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--emerald-3); }
+    .qf-chip-dot.is-embassy { background: var(--gold); }
+    .qf-chip-dot.is-pending { background: #D98A1C; }
+    .qf-chip[aria-pressed="true"] .qf-chip-dot { background: #F1D79B; }
+
+    .qf-results {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+    .qf-overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .qf-overview-head strong {
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .qf-overview-head span { font-size: 13px; color: var(--muted); }
+    .qf-overview { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 700px) { .qf-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .qf-ov {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: 100%;
+      padding: 12px 14px;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qf-ov:hover { border-color: var(--outline-border); background: var(--gold-soft); box-shadow: var(--shadow-sm); }
+    .qf-ov-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .qf-ov-top strong { font-size: 15.5px; font-weight: 800; }
+    .qf-ov-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+    .qf-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .qf-b-apostille { background: var(--emerald); color: #FFFFFF; }
+    .qf-b-embassy { background: var(--gold-soft); color: var(--gold-deep); border-color: rgba(196, 164, 106, 0.45); }
+    .qf-b-pending { background: #FFF1D6; color: #7A4E0C; border-color: rgba(122, 78, 12, 0.22); }
+    .qf-b-soft { background: var(--paper-deep); color: var(--muted); border-color: var(--border); }
+    .qf-b-doc { background: var(--chip-bg); color: var(--chip-text); border-color: var(--chip-border); }
+
+    .qf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+    }
+    .qf-count { font-size: 13px; font-weight: 700; color: var(--accent-text); }
+    .qf-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      color: var(--accent-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .qf-cards { display: grid; gap: 14px; }
+    .qf-card {
+      padding: 18px 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    @media (min-width: 760px) { .qf-card { padding: 24px 26px 22px; } }
+    .qf-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .qf-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Hahmlet', 'Pretendard', serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    @media (min-width: 760px) { .qf-card h3 { font-size: 23px; } }
+    .qf-sub { margin: 0 0 4px; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
+    .qf-block { margin-top: 16px; }
+    .qf-block h4 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--gold-deep);
+    }
+    .qf-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .qf-path li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .qf-path .num {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #F8F3E4;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .qf-guides { display: grid; gap: 8px; }
+    .qf-guide {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .qf-guide:hover { border-color: var(--outline-border); background: var(--gold-soft); }
+    .qf-guide-tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-deep); }
+    .qf-guide-title { flex: 1 1 auto; min-width: 0; }
+    .qf-guide svg { flex: none; width: 16px; height: 16px; color: var(--accent-text); }
+    .qf-docnote {
+      margin: 14px 0 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+    .qf-docnote strong { color: var(--gold-deep); margin-right: 4px; }
+    .qf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .qf-actions .btn { flex: 1 1 230px; min-height: 50px; }
+    @media (min-width: 700px) { .qf-actions .btn { flex: 0 1 auto; } }
+    .qf-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.68; color: var(--muted); }
+    .qf-empty { padding: 8px 2px 4px; }
+    .qf-empty h3 { margin: 0 0 6px; font-family: 'Hahmlet', 'Pretendard', serif; font-size: 18px; color: var(--text); }
+    .qf-empty p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .qf-footnote { margin: 14px 2px 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -2566,6 +3073,41 @@
             <img src="logo-seal.png" alt="" class="dossier-stamp" width="58" height="58" />
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="quick-finder" aria-labelledby="qfTitle">
+      <div class="container">
+        <div class="section-head qf-head" data-reveal>
+          <span class="qf-kicker">QUICK FINDER</span>
+          <h2 id="qfTitle">국가 · 서류 빠른 찾기</h2>
+          <p>제출할 국가와 서류를 고르면 인증 방식과 준비 순서를 바로 보여 드립니다. 검색창에 ‘베트남’, ‘범죄경력’처럼 입력해도 찾을 수 있습니다.</p>
+        </div>
+
+        <div class="qf-panel" data-reveal>
+          <div class="qf-search-wrap">
+            <svg class="qf-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="qfSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">국가 또는 서류 검색</label>
+            <input id="qfSearch" class="qf-search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="국가 또는 서류 검색 (예: 베트남, 태국, 범죄경력, 졸업증명서)" />
+            <button class="qf-clear" id="qfClear" type="button" aria-label="검색어 지우기" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+
+          <div class="qf-group">
+            <span class="qf-label" id="qfCountryLabel">자주 찾는 국가</span>
+            <div class="qf-chips" id="qfCountryChips" role="group" aria-labelledby="qfCountryLabel"></div>
+          </div>
+
+          <div class="qf-group">
+            <span class="qf-label" id="qfDocLabel">서류 종류</span>
+            <div class="qf-chips" id="qfDocChips" role="group" aria-labelledby="qfDocLabel"></div>
+          </div>
+
+          <div class="qf-results" id="qfResults" aria-live="polite"></div>
+        </div>
+
+        <p class="qf-footnote">※ 태국 아포스티유 협약 발효(2027-02-28) 등 제도 일정은 2026-12-30 확인 기준입니다. 수수료와 소요 기간은 서류·제출처에 따라 달라 상담 시 정확히 안내해 드립니다.</p>
       </div>
     </section>
 
@@ -2817,20 +3359,7 @@
 
     <section class="section section-alt" id="about">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2>도큐원을 이끄는 사람</h2>
-          <p>서류 대행은 경험이 결과를 바꿉니다. 누가 맡는지가 곧 결과입니다.</p>
-        </div>
-
         <div class="about-grid">
-          <div class="about-letter" data-reveal>
-            <img src="logo-seal.png" alt="" class="letter-seal" width="62" height="62" />
-            <blockquote>“서류는 종이 한 장이지만, 그 안에는 꼭 이루고 싶은 계획이 담겨 있습니다.”</blockquote>
-            <p>유학, 취업, 해외 사업, 가족 초청. 출발선에 서는 분들의 서류가 관문에서 멈추지 않도록, 도큐원은 번역 회사라기보다 서류 대행을 전문으로 하는 회사입니다. 당연히 번역도 합니다.</p>
-            <p>약 20년간 서류 대행업 한 길을 걸어온 경험을 그대로 담아, 접수 전 확인부터 최종 수령까지 한 사람이 끝까지 책임지고 마무리하겠습니다.</p>
-            <p class="sign">도큐원 대표<strong>이상헌</strong></p>
-          </div>
-
           <div class="about-side">
             <article class="profile-card" data-reveal>
               <div class="profile-head">
@@ -2991,6 +3520,22 @@
         <div class="section-head" data-reveal>
           <h2>온라인 견적 · 상담 접수</h2>
           <p>필요한 서류와 제출처만 남겨 주세요. 확인 후 가능 여부와 비용, 예상 일정을 안내해 드립니다.</p>
+        </div>
+
+        <div class="quick-connect" data-reveal role="group" aria-label="빠른 연결">
+          <span class="qc-label">빠른 연결</span>
+          <a class="qc-btn js-qf-default-sms" href="sms:01023686857">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            문자 보내기
+          </a>
+          <a class="qc-btn" href="tel:01023686857">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            전화하기
+          </a>
+          <button class="qc-btn qc-kakao js-kakao-open" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.3L4.9 21l4.2-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+            카톡(준비 중)
+          </button>
         </div>
 
         <div class="contact-grid">
@@ -3249,17 +3794,60 @@
     </div>
   </footer>
 
-  <nav class="mobile-bar" aria-label="빠른 상담">
-    <a class="bar-btn bar-call" href="tel:010-2368-6857">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+  <nav class="contact-dock" aria-label="간편 문의">
+    <a class="dock-btn dock-sms js-qf-default-sms" href="sms:01023686857">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+      문자 문의
+    </a>
+    <a class="dock-btn dock-call" href="tel:01023686857">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
       전화 상담
     </a>
-    <a class="bar-btn bar-quote" href="#contact">견적 문의</a>
+    <button class="dock-btn dock-kakao js-kakao-open" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.3L4.9 21l4.2-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+      카톡 문의
+    </button>
   </nav>
+
+  <div class="kakao-modal" id="kakaoModal" hidden>
+    <div class="kakao-backdrop" data-kakao-close></div>
+    <div class="kakao-dialog" id="kakaoDialog" role="dialog" aria-modal="true" aria-labelledby="kakaoTitle" aria-describedby="kakaoDesc" tabindex="-1">
+      <button class="kakao-close" type="button" data-kakao-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="kakao-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.8 3.8 6.3L4.9 21l4.2-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+      </div>
+      <h3 id="kakaoTitle">카카오톡 채널 준비 중입니다</h3>
+      <p id="kakaoDesc">카카오톡 상담 채널을 준비하고 있습니다.<br />지금은 <strong>문자·전화</strong>로 바로 답변드려요!</p>
+      <div class="kakao-phone">
+        <span>문자·전화</span>
+        <strong>010-2368-6857</strong>
+        <button type="button" class="kakao-copy" id="kakaoCopy" data-copy="010-2368-6857" data-copied="번호를 복사했습니다" data-failed="길게 눌러 복사해 주세요">번호 복사</button>
+      </div>
+      <div class="kakao-actions">
+        <a class="btn btn-emerald js-qf-default-sms" href="sms:01023686857">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+          문자 보내기
+        </a>
+        <a class="btn btn-outline" href="tel:01023686857">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화하기
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="docuone-toast" id="docuoneToast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
+
+      /* ── 간편 문의 설정 ──
+         카카오톡 채널(또는 오픈채팅)이 개설되면 아래 KAKAO_CHAT_URL 에 주소만 넣으면
+         모든 '카톡' 버튼이 준비 중 안내 모달 대신 그 주소로 연결됩니다. */
+      const KAKAO_CHAT_URL = "";
 
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -3545,6 +4133,7 @@
         var show = function (ok) {
           btn.textContent = ok ? (btn.getAttribute('data-copied') || label) : (btn.getAttribute('data-failed') || label);
           btn.classList.toggle('is-copied', ok);
+          qfToast(ok ? '복사했습니다.' : '복사하지 못했습니다. 길게 눌러 복사해 주세요.');
           window.clearTimeout(timer);
           timer = window.setTimeout(function () {
             btn.textContent = label;
@@ -3573,6 +4162,558 @@
             fallbackCopy(text);
           }
         });
+      });
+
+      /* ══════════════════════════════════════════════════════════════
+         국가·서류 빠른 찾기 (#quick-finder) + 카톡·문자 간편 문의
+         · 카카오톡 채널이 개설되면 맨 위 KAKAO_CHAT_URL 에 주소만 넣습니다.
+         · 티스토리 가이드는 docuone.tistory.com/1 ~ /9 만 사용합니다.
+         ══════════════════════════════════════════════════════════════ */
+      var QF_SMS_NUMBER = "01023686857";
+      var QF_DEFAULT_SMS = "도큐원에 문의드립니다.\n국가: \n서류: ";
+
+      var QF_GUIDES = {
+        1: { title: "해외·행정 서류 대행, 왜 처음부터 도큐원에 맡겨야 할까요?", url: "https://docuone.tistory.com/1" },
+        2: { title: "아포스티유 vs 대사관 인증(영사확인) 차이 한눈에 정리", url: "https://docuone.tistory.com/2" },
+        3: { title: "해외 제출용 범죄경력회보서 아포스티유·대사관 인증 준비법", url: "https://docuone.tistory.com/3" },
+        4: { title: "번역공증 vs 사실공증(사서증서 인증) 차이", url: "https://docuone.tistory.com/4" },
+        5: { title: "베트남 대사관 인증, 2026-09-11부터 아포스티유로 바뀌었습니다", url: "https://docuone.tistory.com/5" },
+        6: { title: "가족관계·혼인관계·기본증명서 영문 번역공증과 아포스티유 준비법", url: "https://docuone.tistory.com/6" },
+        7: { title: "졸업증명서·성적증명서 아포스티유·대사관 인증 준비법", url: "https://docuone.tistory.com/7" },
+        8: { title: "태국 대사관 인증 vs 아포스티유 — 2027-02-28 발효 전후 체크리스트", url: "https://docuone.tistory.com/8" },
+        9: { title: "중국 아포스티유·번역공증 완벽 정리 — 취업·유학·비자·법인 서류 준비 체크리스트", url: "https://docuone.tistory.com/9" }
+      };
+
+      var QF_APOSTILLE_ROUTE = [
+        "공문서 → 재외동포청 아포스티유 / 공증문서 → 법무부 아포스티유",
+        "아포스티유를 받으면 주한 대사관 인증 없이 바로 제출"
+      ];
+
+      var QF_COUNTRIES = [
+        { id: "us", name: "미국", badges: [["아포스티유", "apostille"]], short: "공문서 재외동포청 · 공증문서 법무부",
+          summary: "아포스티유 협약국입니다. 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["미국", "미국 대사관", "usa", "us", "america"] },
+
+        { id: "cn", name: "중국", badges: [["아포스티유", "apostille"], ["2023-11-07 발효", "soft"]], short: "2023-11-07 발효 · 공문서 재외동포청",
+          summary: "아포스티유 협약국입니다(2023-11-07 발효). 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [9, 2],
+          keywords: ["중국", "china", "중국 비자", "중국 유학", "중국 취업", "중국 법인"] },
+
+        { id: "vn", name: "베트남", badges: [["아포스티유", "apostille"], ["2026-09-11 발효", "soft"]], short: "공문서는 아포스티유 1회",
+          summary: "아포스티유 협약국입니다(2026-09-11 발효). 공문서는 아포스티유 1회로 제출하고, 공증 없는 사문서·일부 무역 서류만 대사관 확인을 받습니다.",
+          route: [
+            "공문서 → 아포스티유 1회로 제출 (2026-09-11 발효)",
+            "공증 없는 사문서·일부 무역 서류만 주한 베트남대사관 확인"
+          ], guides: [5, 2],
+          keywords: ["베트남", "vietnam", "하노이", "호치민"] },
+
+        { id: "th", name: "태국", badges: [["2027-02-28 발효 예정", "pending"], ["발효 전: 대사관 인증", "embassy"]], short: "발효 전까지 영사확인 → 태국대사관 확인",
+          summary: "2027-02-28 아포스티유 협약 발효 예정입니다. 발효 전까지는 재외동포청 영사확인 뒤 주한 태국대사관 영사확인을 받습니다.",
+          route: [
+            "지금(발효 전): 재외동포청 영사확인 → 주한 태국대사관 영사확인",
+            "2027-02-28 발효 후: 재외동포청·법무부 아포스티유로 대사관 단계 없이 진행"
+          ], guides: [8, 2],
+          keywords: ["태국", "thailand", "방콕"] },
+
+        { id: "jp", name: "일본", badges: [["아포스티유", "apostille"]], short: "공문서 재외동포청 · 공증문서 법무부",
+          summary: "아포스티유 협약국입니다. 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["일본", "japan"] },
+
+        { id: "ca", name: "캐나다", badges: [["아포스티유", "apostille"], ["2024-01-11 발효", "soft"]], short: "2024-01-11 발효 · 공문서 재외동포청",
+          summary: "아포스티유 협약국입니다(2024-01-11 발효). 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["캐나다", "canada"] },
+
+        { id: "au", name: "호주", badges: [["아포스티유", "apostille"]], short: "공문서 재외동포청 · 공증문서 법무부",
+          summary: "아포스티유 협약국입니다. 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["호주", "australia"] },
+
+        { id: "ph", name: "필리핀", badges: [["아포스티유", "apostille"]], short: "공문서 재외동포청 · 공증문서 법무부",
+          summary: "아포스티유 협약국입니다. 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["필리핀", "philippines", "마닐라"] },
+
+        { id: "de", name: "독일", badges: [["아포스티유", "apostille"]], short: "공문서 재외동포청 · 공증문서 법무부",
+          summary: "아포스티유 협약국입니다. 공문서는 재외동포청, 공증문서는 법무부에서 아포스티유를 발급받습니다.",
+          route: QF_APOSTILLE_ROUTE, guides: [2],
+          keywords: ["독일", "germany"] },
+
+        { id: "ae", name: "UAE(아랍에미리트)", chip: "UAE", badges: [["대사관 인증", "embassy"], ["비협약국", "soft"]], short: "재외동포청 영사확인 → 대사관 인증",
+          summary: "아포스티유 비협약국입니다. 재외동포청 영사확인 뒤 주한 UAE 대사관 인증(영사확인)을 받아 제출합니다.",
+          route: [
+            "재외동포청 영사확인 → 주한 UAE 대사관 인증(영사확인)",
+            "비협약국이라 아포스티유가 아닌 대사관 인증으로 진행"
+          ], guides: [2],
+          keywords: ["uae", "아랍에미리트", "아랍 에미리트", "에미레이트", "두바이", "아부다비"] }
+      ];
+
+      var QF_DOCS = [
+        { id: "family", name: "가족관계·혼인관계·기본증명서", chip: "가족관계·혼인관계·기본증명서",
+          badge: ["증명서", "doc"], guide: 6,
+          summary: "출생·혼인·가족관계를 증명하는 기본 서류입니다. 영문 제출이 필요하면 영문증명서 또는 번역공증을 함께 준비합니다.",
+          prep: "가족관계·혼인관계·기본증명서 발급 (영문이 필요하면 영문증명서 선택 또는 번역공증)",
+          steps: [
+            "가족관계·혼인관계·기본증명서 발급 (영문이 필요하면 영문증명서 선택 또는 번역공증)",
+            "협약국은 아포스티유, 비협약국은 재외동포청 영사확인·주한 대사관 인증",
+            "제출처가 요구하는 형식(상세·영문 등)을 확인한 뒤 제출"
+          ],
+          note: "대법원 영문증명서는 국문 가족관계증명서의 번역본이 아니라 본인·부모·배우자와 현재 혼인만 담은 새 증명서입니다.",
+          keywords: ["가족관계", "가족관계증명서", "혼인관계", "혼인관계증명서", "기본증명서", "혼인", "출생", "가족", "영문증명서"] },
+
+        { id: "school", name: "졸업·성적증명서 (초·중·고·대학)", chip: "졸업·성적증명서",
+          badge: ["학적서류", "doc"], guide: 7,
+          summary: "초·중·고는 e-아포스티유, 대학은 공증 후 법무부 아포스티유가 기본입니다.",
+          prep: "초·중·고 졸업·재학증명서, 중·고 성적증명서는 정부24·나이스 발급본으로 e-아포스티유",
+          steps: [
+            "초·중·고 졸업·재학증명서, 중·고 성적증명서는 정부24·나이스 발급본으로 e-아포스티유",
+            "국립대 학적서류는 공증 없이 재외동포청, 사립대는 공증 후 법무부 아포스티유",
+            "대학 서류는 e-아포스티유가 되지 않으므로 발급처·제출처 기준을 먼저 확인"
+          ],
+          keywords: ["졸업", "졸업증명서", "성적", "성적증명서", "학위", "학위증", "학교", "대학", "초중고", "재학증명서"] },
+
+        { id: "crime", name: "범죄경력회보서", chip: "범죄경력회보서",
+          badge: ["신원 서류", "doc"], guide: 3,
+          summary: "해외 취업·이민·비자 제출에 쓰는 범죄경력회보서입니다.",
+          prep: "해외 제출용 범죄경력회보서 발급",
+          steps: [
+            "해외 제출용 범죄경력회보서 발급",
+            "공문서로 재외동포청 아포스티유 또는 영사확인·대사관 인증",
+            "제출처가 요구하는 발급일 기준 기간을 확인한 뒤 제출"
+          ],
+          keywords: ["범죄경력", "범죄경력회보서", "범죄경력증명서", "범죄", "신원", "회보서"] },
+
+        { id: "notary", name: "번역공증 · 사실공증", chip: "번역공증·사실공증",
+          badge: ["공증", "doc"], guide: 4,
+          summary: "원문·번역문 대조(번역공증)와 사서증서 인증(사실공증)은 쓰임이 다릅니다.",
+          prep: "원문 확인 후 전문 번역",
+          steps: [
+            "원문 확인 후 전문 번역",
+            "번역공증(원문·번역문 대조) 또는 사실공증(사서증서 인증) 중 필요한 형식 선택",
+            "공증문서가 필요하면 법무부 아포스티유까지 이어서 진행"
+          ],
+          keywords: ["번역공증", "사실공증", "공증", "번역", "위임장", "계약서", "사서증서"] },
+
+        { id: "compare", name: "아포스티유 vs 대사관 인증 비교", chip: "아포스티유 vs 대사관 인증",
+          badge: ["제도 비교", "doc"], guide: 2,
+          summary: "내 서류가 아포스티유 대상인지 대사관 인증 대상인지 국가 기준으로 확인합니다.",
+          prep: "제출 국가가 아포스티유 협약국인지 확인",
+          steps: [
+            "제출 국가가 아포스티유 협약국인지 확인",
+            "협약국은 아포스티유 1회, 비협약국은 재외동포청 영사확인 + 주한 대사관 인증",
+            "문서 종류(공문서·공증문서)에 따라 발급처 확인"
+          ],
+          keywords: ["아포스티유", "대사관", "영사확인", "비교", "차이", "협약", "인증"] },
+
+        { id: "biz", name: "사업자·법인·기타 행정서류", chip: "사업자·법인·행정서류",
+          badge: ["법인·행정", "doc"], guide: 1,
+          summary: "사업자등록증명·법인등기부등본 등 법인·사업 관련 행정서류입니다.",
+          prep: "사업자등록증명·법인등기부등본 등 필요한 서류 발급",
+          steps: [
+            "사업자등록증명·법인등기부등본 등 필요한 서류 발급",
+            "공문서는 재외동포청, 공증이 필요한 문서는 공증 후 법무부",
+            "제출 국가 기준에 맞춰 아포스티유 또는 대사관 인증"
+          ],
+          keywords: ["사업자", "사업자등록증", "사업자등록증명", "법인", "법인등기", "등기부등본", "등기", "행정서류", "건축물대장"] }
+      ];
+
+      QF_COUNTRIES.forEach(function (c) { c._hay = (c.name + " " + c.keywords.join(" ")).toLowerCase(); });
+      QF_DOCS.forEach(function (d) { d._hay = (d.name + " " + d.keywords.join(" ")).toLowerCase(); });
+
+      var QF_ICON_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      var QF_ICON_SMS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>';
+
+      function qfEsc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function qfClosest(el, sel) {
+        return el && el.closest ? el.closest(sel) : null;
+      }
+      function qfFindCountry(id) {
+        for (var i = 0; i < QF_COUNTRIES.length; i++) if (QF_COUNTRIES[i].id === id) return QF_COUNTRIES[i];
+        return null;
+      }
+      function qfFindDoc(id) {
+        for (var i = 0; i < QF_DOCS.length; i++) if (QF_DOCS[i].id === id) return QF_DOCS[i];
+        return null;
+      }
+      function qfSmsHref(body) {
+        return "sms:" + QF_SMS_NUMBER + "?body=" + encodeURIComponent(body);
+      }
+      function qfBadgeHTML(b) {
+        return '<span class="qf-badge qf-b-' + b[1] + '">' + qfEsc(b[0]) + '</span>';
+      }
+      function qfConditionLabel(country, doc) {
+        if (country && doc) return "[" + country.name + " / " + doc.name + "]";
+        if (country) return "[" + country.name + "]";
+        if (doc) return "[" + doc.name + "]";
+        return "[도큐원]";
+      }
+
+      var QF_STATE = { country: null, doc: null, query: "" };
+
+      var qfSectionEl = document.getElementById('quick-finder');
+      var qfSearchInput = document.getElementById('qfSearch');
+      var qfClearBtn = document.getElementById('qfClear');
+      var qfCountryChipsEl = document.getElementById('qfCountryChips');
+      var qfDocChipsEl = document.getElementById('qfDocChips');
+      var qfResultsEl = document.getElementById('qfResults');
+
+      function qfStatusTone(c) {
+        for (var i = 0; i < c.badges.length; i++) {
+          if (c.badges[i][1] === 'pending') return 'is-pending';
+          if (c.badges[i][1] === 'embassy') return 'is-embassy';
+        }
+        return 'is-apostille';
+      }
+
+      function qfBuildChips() {
+        if (!qfCountryChipsEl || !qfDocChipsEl) return;
+        var h = '';
+        QF_COUNTRIES.forEach(function (c) {
+          h += '<button class="qf-chip" type="button" data-qf-country="' + c.id + '" aria-pressed="false">' +
+               '<span class="qf-chip-dot ' + qfStatusTone(c) + '" aria-hidden="true"></span>' + qfEsc(c.chip || c.name) + '</button>';
+        });
+        qfCountryChipsEl.innerHTML = h;
+        var d = '<button class="qf-chip" type="button" data-qf-doc="" aria-pressed="true">전체</button>';
+        QF_DOCS.forEach(function (doc) {
+          d += '<button class="qf-chip" type="button" data-qf-doc="' + doc.id + '" aria-pressed="false">' + qfEsc(doc.chip || doc.name) + '</button>';
+        });
+        qfDocChipsEl.innerHTML = d;
+      }
+
+      function qfSyncChips() {
+        if (qfCountryChipsEl) {
+          Array.prototype.forEach.call(qfCountryChipsEl.querySelectorAll('[data-qf-country]'), function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-qf-country') === QF_STATE.country));
+          });
+        }
+        if (qfDocChipsEl) {
+          Array.prototype.forEach.call(qfDocChipsEl.querySelectorAll('[data-qf-doc]'), function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-qf-doc') === (QF_STATE.doc || '')));
+          });
+        }
+        if (qfClearBtn) qfClearBtn.hidden = !QF_STATE.query;
+      }
+
+      function qfCompute() {
+        var tokens = QF_STATE.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var res = { overview: false, empty: false, emptyReason: '', countries: [], docs: [] };
+
+        if (!tokens.length) {
+          if (!QF_STATE.country && !QF_STATE.doc) { res.overview = true; return res; }
+          res.countries = QF_STATE.country ? [qfFindCountry(QF_STATE.country)] : [];
+          res.docs = QF_STATE.doc ? [qfFindDoc(QF_STATE.doc)] : [];
+          return res;
+        }
+
+        var poolC = QF_STATE.country ? [qfFindCountry(QF_STATE.country)] : QF_COUNTRIES;
+        var poolD = QF_STATE.doc ? [qfFindDoc(QF_STATE.doc)] : QF_DOCS;
+        var cHits = poolC.filter(function (c) { return tokens.some(function (t) { return c._hay.indexOf(t) !== -1; }); });
+        var dHits = poolD.filter(function (d) { return tokens.some(function (t) { return d._hay.indexOf(t) !== -1; }); });
+        var missing = tokens.filter(function (t) {
+          return !QF_COUNTRIES.some(function (c) { return c._hay.indexOf(t) !== -1; }) &&
+                 !QF_DOCS.some(function (d) { return d._hay.indexOf(t) !== -1; });
+        });
+
+        if (missing.length || (cHits.length === 0 && dHits.length === 0)) {
+          res.empty = true;
+          res.emptyReason = missing.length ? 'search' : 'combo';
+          return res;
+        }
+
+        res.countries = QF_STATE.country ? [qfFindCountry(QF_STATE.country)] : cHits;
+        res.docs = QF_STATE.doc ? [qfFindDoc(QF_STATE.doc)] : dHits;
+        return res;
+      }
+
+      function qfOverviewHTML() {
+        var html = '<div class="qf-overview-head"><strong>국가별 인증 방식 한눈에 보기</strong><span>국가를 누르면 준비 경로와 관련 가이드가 열립니다.</span></div><div class="qf-overview">';
+        QF_COUNTRIES.forEach(function (c) {
+          html += '<button class="qf-ov" type="button" data-qf-country="' + c.id + '">' +
+            '<span class="qf-ov-top"><strong>' + qfEsc(c.name) + '</strong>' + c.badges.map(qfBadgeHTML).join('') + '</span>' +
+            '<span class="qf-ov-note">' + qfEsc(c.short) + '</span></button>';
+        });
+        html += '</div>';
+        return html;
+      }
+
+      function qfToolbarHTML(res) {
+        var parts = [];
+        var qtext = QF_STATE.query.trim();
+        if (qtext) parts.push("'" + qtext + "' 검색");
+        res.countries.forEach(function (c) { parts.push(c.name); });
+        res.docs.forEach(function (d) { parts.push(d.name); });
+        return '<div class="qf-toolbar"><span class="qf-count">선택한 조건: ' + qfEsc(parts.join(' · ') || '전체') + '</span>' +
+          '<button class="qf-reset js-qf-reset" type="button">조건 초기화</button></div>';
+      }
+
+      function qfCardHTML(country, doc) {
+        var badges = [];
+        if (country) country.badges.forEach(function (b) { badges.push(qfBadgeHTML(b)); });
+        if (doc) badges.push(qfBadgeHTML(doc.badge));
+
+        var title = (country && doc) ? country.name + ' · ' + doc.name : (country ? country.name + ' 서류 인증' : doc.name);
+        var sub = country ? country.summary : doc.summary;
+        var steps;
+        if (country && doc) steps = [doc.prep].concat(country.route);
+        else if (country) steps = country.route;
+        else steps = doc.steps;
+        steps = steps.slice(0, 4);
+
+        var guideIds = [];
+        if (doc) guideIds.push(doc.guide);
+        if (country) country.guides.forEach(function (g) { if (guideIds.indexOf(g) === -1) guideIds.push(g); });
+        if (!guideIds.length) guideIds = [2];
+
+        var label = qfConditionLabel(country, doc);
+        var smsBody = label + ' 대행 문의드립니다.';
+
+        var html = '';
+        html += '<article class="qf-card">';
+        html += '<div class="qf-badges">' + badges.join('') + '</div>';
+        html += '<h3>' + qfEsc(title) + '</h3>';
+        html += '<p class="qf-sub">' + qfEsc(sub) + '</p>';
+
+        html += '<div class="qf-block"><h4>한눈에 보는 준비 경로</h4><ol class="qf-path">';
+        steps.forEach(function (s, i) {
+          html += '<li><span class="num" aria-hidden="true">' + (i + 1) + '</span><span>' + qfEsc(s) + '</span></li>';
+        });
+        html += '</ol></div>';
+
+        if (doc && doc.note && country) {
+          html += '<p class="qf-docnote"><strong>참고</strong>' + qfEsc(doc.note) + '</p>';
+        }
+
+        html += '<div class="qf-block"><h4>관련 도큐원 가이드</h4><div class="qf-guides">';
+        guideIds.forEach(function (g) {
+          var guide = QF_GUIDES[g];
+          if (!guide) return;
+          html += '<a class="qf-guide" href="' + guide.url + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="qf-guide-tag">티스토리 ' + g + '호</span>' +
+            '<span class="qf-guide-title">' + qfEsc(guide.title) + '</span>' + QF_ICON_ARROW + '</a>';
+        });
+        html += '</div></div>';
+
+        html += '<div class="qf-actions">' +
+          '<button class="btn btn-emerald js-qf-consult" type="button" data-country-id="' + (country ? country.id : '') + '" data-doc-id="' + (doc ? doc.id : '') + '">이 조건으로 상담 신청하기</button>' +
+          '<a class="btn btn-outline js-qf-sms" href="' + qfSmsHref(smsBody) + '">' + QF_ICON_SMS + '<span>문자로 바로 물어보기</span></a>' +
+          '</div>';
+        html += '<p class="qf-note">수수료와 소요 기간은 서류·제출처·발급 기관 일정에 따라 달라지므로 상담 시 정확히 안내해 드립니다.</p>';
+        html += '</article>';
+        return html;
+      }
+
+      function qfEmptyHTML(reason) {
+        var msg = reason === 'combo'
+          ? '선택한 국가·서류 조건과 검색어에 맞는 결과가 없습니다. 조건을 초기화하고 다시 찾아보세요.'
+          : "'" + qfEsc(QF_STATE.query.trim()) + "'에 해당하는 국가나 서류를 찾지 못했습니다. '베트남', '태국', '범죄경력', '졸업증명서'처럼 국가 이름이나 서류 이름으로 검색해 보세요.";
+        return '<div class="qf-empty"><h3>검색 결과가 없습니다</h3><p>' + msg + '</p>' +
+          '<div class="qf-actions"><button class="btn btn-emerald js-qf-reset" type="button">조건 초기화</button>' +
+          '<a class="btn btn-outline" href="' + qfSmsHref(QF_DEFAULT_SMS) + '">' + QF_ICON_SMS + '<span>문자로 바로 물어보기</span></a></div></div>';
+      }
+
+      function qfRender() {
+        if (!qfResultsEl) return;
+        qfSyncChips();
+        var res = qfCompute();
+        var html = '';
+        if (res.overview) {
+          html = qfOverviewHTML();
+        } else if (res.empty) {
+          html = qfEmptyHTML(res.emptyReason);
+        } else {
+          html += qfToolbarHTML(res);
+          html += '<div class="qf-cards">';
+          if (res.countries.length === 1 && res.docs.length === 1) {
+            html += qfCardHTML(res.countries[0], res.docs[0]);
+          } else {
+            res.countries.forEach(function (c) { html += qfCardHTML(c, null); });
+            res.docs.forEach(function (d) { html += qfCardHTML(null, d); });
+          }
+          html += '</div>';
+        }
+        qfResultsEl.innerHTML = html;
+      }
+
+      function qfResetAll() {
+        QF_STATE.country = null;
+        QF_STATE.doc = null;
+        QF_STATE.query = '';
+        if (qfSearchInput) qfSearchInput.value = '';
+        qfRender();
+      }
+
+      function qfFlash(el) {
+        if (!el) return;
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+      }
+
+      function qfConsult(countryId, docId) {
+        var c = countryId ? qfFindCountry(countryId) : null;
+        var d = docId ? qfFindDoc(docId) : null;
+        var text = qfConditionLabel(c, d) + ' 대행 문의드립니다.';
+        var memoEl = document.getElementById('qMemo');
+        var targetEl = document.getElementById('qTarget');
+        if (memoEl && (!memoEl.value.trim() || memoEl.getAttribute('data-auto') === '1')) {
+          memoEl.value = text;
+          memoEl.setAttribute('data-auto', '1');
+          qfFlash(memoEl);
+        }
+        if (c && targetEl && (!targetEl.value.trim() || targetEl.getAttribute('data-auto') === '1')) {
+          targetEl.value = c.name;
+          targetEl.setAttribute('data-auto', '1');
+          qfFlash(targetEl);
+        } else if (!c && targetEl && targetEl.getAttribute('data-auto') === '1') {
+          targetEl.value = '';
+          targetEl.removeAttribute('data-auto');
+        }
+        var contactEl = document.getElementById('contact');
+        if (contactEl) contactEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        var nameEl = document.getElementById('qName');
+        if (nameEl) {
+          window.setTimeout(function () {
+            try { nameEl.focus({ preventScroll: true }); } catch (err) { nameEl.focus(); }
+          }, reduceMotion ? 0 : 550);
+        }
+      }
+
+      if (qfSectionEl) {
+        qfSectionEl.addEventListener('click', function (e) {
+          var cBtn = qfClosest(e.target, '[data-qf-country]');
+          if (cBtn && qfCountryChipsEl && qfCountryChipsEl.contains(cBtn)) {
+            var cid = cBtn.getAttribute('data-qf-country');
+            QF_STATE.country = (QF_STATE.country === cid) ? null : cid;
+            qfRender();
+            return;
+          }
+          if (cBtn) {
+            QF_STATE.country = cBtn.getAttribute('data-qf-country');
+            qfRender();
+            return;
+          }
+          var dBtn = qfClosest(e.target, '[data-qf-doc]');
+          if (dBtn && qfDocChipsEl && qfDocChipsEl.contains(dBtn)) {
+            var did = dBtn.getAttribute('data-qf-doc');
+            QF_STATE.doc = (did && QF_STATE.doc !== did) ? did : null;
+            qfRender();
+            return;
+          }
+          var rBtn = qfClosest(e.target, '.js-qf-reset');
+          if (rBtn) { qfResetAll(); return; }
+          var xBtn = qfClosest(e.target, '.js-qf-consult');
+          if (xBtn) {
+            qfConsult(xBtn.getAttribute('data-country-id'), xBtn.getAttribute('data-doc-id'));
+            return;
+          }
+        });
+      }
+
+      if (qfSearchInput) {
+        qfSearchInput.addEventListener('input', function () {
+          QF_STATE.query = qfSearchInput.value;
+          qfRender();
+        });
+        qfSearchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && qfSearchInput.value) {
+            e.preventDefault();
+            qfSearchInput.value = '';
+            QF_STATE.query = '';
+            qfRender();
+          }
+        });
+      }
+      if (qfClearBtn) {
+        qfClearBtn.addEventListener('click', function () {
+          if (qfSearchInput) { qfSearchInput.value = ''; qfSearchInput.focus(); }
+          QF_STATE.query = '';
+          qfRender();
+        });
+      }
+
+      ['qMemo', 'qTarget'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', function () { el.setAttribute('data-auto', '0'); });
+      });
+
+      qfBuildChips();
+      qfRender();
+
+      /* ── 토스트 ── */
+      var dockToast = document.getElementById('docuoneToast');
+      var dockToastTimer = 0;
+      function qfToast(text) {
+        if (!dockToast) return;
+        dockToast.textContent = text;
+        dockToast.classList.add('is-on');
+        window.clearTimeout(dockToastTimer);
+        dockToastTimer = window.setTimeout(function () { dockToast.classList.remove('is-on'); }, 2400);
+      }
+
+      /* ── 카톡: 주소가 비어 있으면 '준비 중' 안내 모달, 주소를 넣으면 바로 이동 ── */
+      var kakaoModal = document.getElementById('kakaoModal');
+      var kakaoDialog = document.getElementById('kakaoDialog');
+      var kakaoReturnFocus = null;
+
+      function qfOpenKakao(trigger) {
+        if (KAKAO_CHAT_URL) {
+          window.open(KAKAO_CHAT_URL, '_blank', 'noopener');
+          return;
+        }
+        if (!kakaoModal) return;
+        kakaoReturnFocus = trigger || document.activeElement;
+        kakaoModal.hidden = false;
+        document.body.classList.add('modal-open');
+        window.setTimeout(function () {
+          if (kakaoDialog) { try { kakaoDialog.focus(); } catch (err) {} }
+        }, 0);
+      }
+      function qfCloseKakao() {
+        if (!kakaoModal || kakaoModal.hidden) return;
+        kakaoModal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (kakaoReturnFocus && kakaoReturnFocus.focus) {
+          try { kakaoReturnFocus.focus(); } catch (err) {}
+        }
+        kakaoReturnFocus = null;
+      }
+
+      document.addEventListener('click', function (e) {
+        var kb = qfClosest(e.target, '.js-kakao-open');
+        if (kb) { e.preventDefault(); qfOpenKakao(kb); }
+      });
+
+      if (kakaoModal) {
+        kakaoModal.addEventListener('click', function (e) {
+          if (qfClosest(e.target, '[data-kakao-close]')) qfCloseKakao();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (!kakaoModal || kakaoModal.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); qfCloseKakao(); return; }
+        if (e.key !== 'Tab') return;
+        var f = Array.prototype.slice.call(kakaoModal.querySelectorAll('button, a[href]')).filter(function (el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0];
+        var last = f[f.length - 1];
+        if (!kakaoModal.contains(document.activeElement)) {
+          e.preventDefault(); (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && (document.activeElement === first || document.activeElement === kakaoDialog)) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+
+      /* ── 기본 문자 링크(sms:)에 미리 쓸 문구 넣기 ── */
+      Array.prototype.forEach.call(document.querySelectorAll('.js-qf-default-sms'), function (a) {
+        a.setAttribute('href', qfSmsHref(QF_DEFAULT_SMS));
       });
 
       /* ── 부드러운 등장 (JS가 켤 때만, 움직임 최소화 설정 존중) ── */
