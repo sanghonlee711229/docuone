@@ -1,4 +1,29 @@
+# 도큐원 (DocuOne) — https://docuone.kr/
+# 검색엔진과 AI 검색·인용 크롤러를 모두 허용합니다.
+# AI·검색 안내 지도: https://docuone.kr/llms.txt
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://docuone.kr/sitemap.xml

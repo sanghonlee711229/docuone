@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!--
+    [AI·검색 정본 작성 규칙 — 유지보수 체크리스트]
+    ① 맨 위 3줄 요약: 페이지 첫머리에 핵심 결론을 3줄 이내로 먼저 제시한다.
+    ② 표: 수수료·기간·국가 구분처럼 비교가 필요한 정보는 표로 정리한다.
+    ③ Q&A: 본문에 실제로 보이는 질문·답변과 FAQPage JSON-LD를 100% 일치시킨다(허위 리뷰·별점·가격·인증 문구 금지).
+    ④ 공식 출처: 제도·발효일 같은 사실은 공식 기관(재외동포청·법무부·HCCH 등)과 기준일을 함께 밝힌다.
+    ※ 수정 시 llms.txt · sitemap.xml(lastmod) · robots.txt도 함께 갱신한다.
+  -->
   <meta name="theme-color" content="#14452F" />
   <meta name="description" content="행정업무·영문번역 약 20년 경력의 전문가가 계약서·위임장·학위·가족관계·상업서류 등 해외 제출용 번역과 공증 촉탁을 한 번에 대행합니다. 번역 → 번역공증 → 아포스티유·대사관 인증까지 연결. 상담 010-2368-6857" />
   <meta property="og:title" content="번역공증 대행 · 도큐원 DocuOne" />
@@ -34,7 +42,17 @@
   "url": "https://docuone.kr/notarization.html",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://docuone.kr/notarization.html"
+    "@id": "https://docuone.kr/notarization.html",
+    "url": "https://docuone.kr/notarization.html",
+    "name": "번역공증 대행 | 영문·다국어 전문 번역 + 공증 촉탁 · 도큐원 DocuOne",
+    "inLanguage": "ko-KR",
+    "dateModified": "2027-01-01",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://docuone.kr/#website",
+      "url": "https://docuone.kr/",
+      "name": "도큐원 DocuOne"
+    }
   },
   "provider": {
     "@type": "ProfessionalService",
@@ -96,6 +114,8 @@
   "@type": "FAQPage",
   "@id": "https://docuone.kr/notarization.html#faq",
   "name": "번역공증 대행 자주 묻는 질문",
+  "inLanguage": "ko-KR",
+  "isPartOf": { "@id": "https://docuone.kr/notarization.html" },
   "mainEntity": [
     {
       "@type": "Question",
@@ -110,7 +130,7 @@
       "name": "번역공증과 아포스티유를 함께 진행할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. 원본 확인 → 번역 → 번역공증 → 아포스티유(또는 외교부 영사확인·대사관 인증) 순서로 한 번에 진행합니다."
+        "text": "네. 원본 확인 → 번역 → 번역공증 → 아포스티유(또는 재외동포청(구 외교부) 영사확인·대사관 인증) 순서로 한 번에 진행합니다."
       }
     },
     {
@@ -2662,7 +2682,7 @@
         <details class="faq-item">
           <summary>번역공증과 아포스티유를 함께 진행할 수 있나요?</summary>
           <div class="faq-answer">
-            <p>네. 원본 확인 → 번역 → 번역공증 → 아포스티유(또는 외교부 영사확인·대사관 인증) 순서로 한 번에 진행합니다.</p>
+            <p>네. 원본 확인 → 번역 → 번역공증 → 아포스티유(또는 재외동포청(구 외교부) 영사확인·대사관 인증) 순서로 한 번에 진행합니다.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -2709,13 +2729,13 @@
           <a class="related-card" href="apostille.html">
             <span class="rc-no">01 · Apostille</span>
             <h3>아포스티유 발급 대행</h3>
-            <p>아포스티유 협약국에 제출할 공문서·공증문서의 아포스티유를 외교부·법무부 접수로 대행합니다.</p>
+            <p>아포스티유 협약국에 제출할 공문서·공증문서의 아포스티유를 재외동포청·법무부 접수로 대행합니다.</p>
             <span class="rc-more">자세히 보기 →</span>
           </a>
           <a class="related-card" href="embassy.html">
             <span class="rc-no">02 · Consular Legalization</span>
             <h3>대사관 인증 · 영사확인 대행</h3>
-            <p>아포스티유 협약 밖 국가에 제출할 서류의 외교부 영사확인과 주한 대사관 인증을 대행합니다.</p>
+            <p>아포스티유 협약 밖 국가에 제출할 서류의 재외동포청 영사확인과 주한 대사관 인증을 대행합니다.</p>
             <span class="rc-more">자세히 보기 →</span>
           </a>
           <a class="related-card" href="admin-docs.html">

@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!--
+    [AI·검색 정본 작성 규칙 — 유지보수 체크리스트]
+    ① 맨 위 3줄 요약: 페이지 첫머리에 핵심 결론을 3줄 이내로 먼저 제시한다.
+    ② 표: 수수료·기간·국가 구분처럼 비교가 필요한 정보는 표로 정리한다.
+    ③ Q&A: 본문에 실제로 보이는 질문·답변과 FAQPage JSON-LD를 100% 일치시킨다(허위 리뷰·별점·가격·인증 문구 금지).
+    ④ 공식 출처: 제도·발효일 같은 사실은 공식 기관(재외동포청·법무부·HCCH 등)과 기준일을 함께 밝힌다.
+    ※ 수정 시 llms.txt · sitemap.xml(lastmod) · robots.txt도 함께 갱신한다.
+  -->
   <meta name="theme-color" content="#14452F" />
   <meta name="description" content="Korean certificates obtained on your behalf — family relations, criminal record, business and corporate, academic and career documents — with translation, notarization, apostille, and embassy legalization handled end to end. Call +82-10-2368-6857." />
   <meta property="og:title" content="Korean Administrative &amp; Civil Documents · DocuOne" />
@@ -34,7 +42,17 @@
   "url": "https://docuone.kr/en/admin-docs.html",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://docuone.kr/en/admin-docs.html"
+    "@id": "https://docuone.kr/en/admin-docs.html",
+    "url": "https://docuone.kr/en/admin-docs.html",
+    "name": "Korean Administrative & Civil Document Issuance Service | DocuOne",
+    "inLanguage": "en",
+    "dateModified": "2027-01-01",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://docuone.kr/en/#website",
+      "url": "https://docuone.kr/en/",
+      "name": "DocuOne"
+    }
   },
   "provider": {
     "@type": "ProfessionalService",
@@ -102,6 +120,8 @@
   "@type": "FAQPage",
   "@id": "https://docuone.kr/en/admin-docs.html#faq",
   "name": "Korean Administrative & Civil Document Issuance Service — Frequently Asked Questions",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://docuone.kr/en/admin-docs.html" },
   "mainEntity": [
     {
       "@type": "Question",
