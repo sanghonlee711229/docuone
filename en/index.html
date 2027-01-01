@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!--
+    [AI·검색 정본 작성 규칙 — 유지보수 체크리스트]
+    ① 맨 위 3줄 요약: 페이지 첫머리에 핵심 결론을 3줄 이내로 먼저 제시한다.
+    ② 표: 수수료·기간·국가 구분처럼 비교가 필요한 정보는 표로 정리한다.
+    ③ Q&A: 본문에 실제로 보이는 질문·답변과 FAQPage JSON-LD를 100% 일치시킨다(허위 리뷰·별점·가격·인증 문구 금지).
+    ④ 공식 출처: 제도·발효일 같은 사실은 공식 기관(재외동포청·법무부·HCCH 등)과 기준일을 함께 밝힌다.
+    ※ 수정 시 llms.txt · sitemap.xml(lastmod) · robots.txt도 함께 갱신한다.
+  -->
   <meta name="theme-color" content="#14452F" />
   <meta name="google-site-verification" content="AWDoNxctZl2n3Kth1EAuCeF4IiUs1zdG1UrDybRjx1w" />
   <meta name="naver-site-verification" content="efb55d377d7f28713479f7bf54476e7c151c728c" />
@@ -89,32 +97,44 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "@id": "https://docuone.kr/en/apostille.html#service",
           "name": "Apostille Services",
-          "url": "https://docuone.kr/en/apostille.html"
+          "description": "We obtain apostilles for Korean public and notarized documents to be used in Apostille Convention countries. Public documents are filed with the Overseas Koreans Agency and notarized or private documents with the Ministry of Justice; issuance, notarized translation, review, and delivery are handled end to end.",
+          "url": "https://docuone.kr/en/apostille.html",
+          "provider": { "@id": "https://docuone.kr/en/#organization" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "@id": "https://docuone.kr/en/embassy.html#service",
           "name": "Embassy Legalization · Consular Attestation",
-          "url": "https://docuone.kr/en/embassy.html"
+          "description": "We handle consular verification by the Overseas Koreans Agency and attestation by the embassy in Korea for documents submitted to countries outside the Apostille Convention. We confirm each country's required format, appointment method, and third-party filing rules, then proceed from filing to delivery.",
+          "url": "https://docuone.kr/en/embassy.html",
+          "provider": { "@id": "https://docuone.kr/en/#organization" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "@id": "https://docuone.kr/en/notarization.html#service",
           "name": "Certified Translation & Notarization",
-          "url": "https://docuone.kr/en/notarization.html"
+          "description": "We provide English and multilingual professional translation and notarized translation. With nearly 20 years of experience in administrative work and English translation, we translate and review contracts, powers of attorney, degrees, family relations documents, and commercial documents, request notarization through a licensed Korean notary office, and connect to an apostille or embassy legalization where needed.",
+          "url": "https://docuone.kr/en/notarization.html",
+          "provider": { "@id": "https://docuone.kr/en/#organization" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "@id": "https://docuone.kr/en/admin-docs.html#service",
           "name": "Korean Administrative & Civil Document Issuance Service",
-          "url": "https://docuone.kr/en/admin-docs.html"
+          "description": "We obtain certificates for domestic and overseas use on your behalf — family relations, basic, criminal record certificates, business and corporate documents, academic and career certificates — and handle translation, notarization, apostille, and embassy legalization end to end.",
+          "url": "https://docuone.kr/en/admin-docs.html",
+          "provider": { "@id": "https://docuone.kr/en/#organization" }
         }
       }
     ]
@@ -124,9 +144,28 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://docuone.kr/en/#website",
+  "url": "https://docuone.kr/en/",
+  "name": "DocuOne",
+  "alternateName": "도큐원",
+  "inLanguage": ["en-US", "ko-KR"],
+  "publisher": {
+    "@type": "ProfessionalService",
+    "@id": "https://docuone.kr/en/#organization",
+    "name": "DocuOne",
+    "url": "https://docuone.kr/en/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": "https://docuone.kr/en/#faq",
   "name": "DocuOne — Frequently Asked Questions",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://docuone.kr/en/#website" },
   "mainEntity": [
     {
       "@type": "Question",

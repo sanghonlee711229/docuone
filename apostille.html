@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!--
+    [AI·검색 정본 작성 규칙 — 유지보수 체크리스트]
+    ① 맨 위 3줄 요약: 페이지 첫머리에 핵심 결론을 3줄 이내로 먼저 제시한다.
+    ② 표: 수수료·기간·국가 구분처럼 비교가 필요한 정보는 표로 정리한다.
+    ③ Q&A: 본문에 실제로 보이는 질문·답변과 FAQPage JSON-LD를 100% 일치시킨다(허위 리뷰·별점·가격·인증 문구 금지).
+    ④ 공식 출처: 제도·발효일 같은 사실은 공식 기관(재외동포청·법무부·HCCH 등)과 기준일을 함께 밝힌다.
+    ※ 수정 시 llms.txt · sitemap.xml(lastmod) · robots.txt도 함께 갱신한다.
+  -->
   <meta name="theme-color" content="#14452F" />
-  <meta name="description" content="해외 제출용 공문서·공증문서의 아포스티유 발급을 대행합니다. 공문서는 외교부, 공증문서·사문서는 법무부. 협약국 현황 확인부터 번역공증·발급·검수까지 원스톱으로 진행합니다. 상담 010-2368-6857" />
+  <meta name="description" content="해외 제출용 공문서·공증문서의 아포스티유 발급을 대행합니다. 공문서는 재외동포청(구 외교부), 공증문서·사문서는 법무부. 협약국 현황 확인부터 번역공증·발급·검수까지 원스톱으로 진행합니다. 상담 010-2368-6857" />
   <meta property="og:title" content="아포스티유 발급 대행 · 도큐원 DocuOne" />
-  <meta property="og:description" content="아포스티유 협약국 제출용 공문서·공증문서의 아포스티유 발급을 대행합니다. 외교부·법무부 접수부터 검수·수령까지 원스톱." />
+  <meta property="og:description" content="아포스티유 협약국 제출용 공문서·공증문서의 아포스티유 발급을 대행합니다. 재외동포청(구 외교부)·법무부 접수부터 검수·수령까지 원스톱." />
   <link rel="canonical" href="https://docuone.kr/apostille.html" />
   <link rel="alternate" hreflang="ko" href="https://docuone.kr/apostille.html" />
   <link rel="alternate" hreflang="en" href="https://docuone.kr/en/apostille.html" />
@@ -20,7 +28,7 @@
   <meta property="og:image:alt" content="도큐원 DocuOne 로고" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="아포스티유 발급 대행 · 도큐원 DocuOne" />
-  <meta name="twitter:description" content="아포스티유 협약국 제출용 공문서·공증문서의 아포스티유 발급을 대행합니다. 외교부·법무부 접수부터 검수·수령까지 원스톱." />
+  <meta name="twitter:description" content="아포스티유 협약국 제출용 공문서·공증문서의 아포스티유 발급을 대행합니다. 재외동포청(구 외교부)·법무부 접수부터 검수·수령까지 원스톱." />
   <meta name="twitter:image" content="https://docuone.kr/logo.png" />
   <meta name="twitter:image:alt" content="도큐원 DocuOne 로고" />
   <script type="application/ld+json">
@@ -30,11 +38,21 @@
   "@id": "https://docuone.kr/apostille.html#service",
   "name": "아포스티유 발급 대행",
   "serviceType": "아포스티유 발급 대행",
-  "description": "아포스티유 협약국에 제출할 국내 발급 공문서·공증문서의 아포스티유 발급을 대행합니다. 공문서는 외교부, 공증문서·사문서는 법무부에 접수하며, 원본 발급·번역공증·검수·수령까지 원스톱으로 진행합니다.",
+  "description": "아포스티유 협약국에 제출할 국내 발급 공문서·공증문서의 아포스티유 발급을 대행합니다. 공문서는 재외동포청(구 외교부), 공증문서·사문서는 법무부에 접수하며, 원본 발급·번역공증·검수·수령까지 원스톱으로 진행합니다.",
   "url": "https://docuone.kr/apostille.html",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://docuone.kr/apostille.html"
+    "@id": "https://docuone.kr/apostille.html",
+    "url": "https://docuone.kr/apostille.html",
+    "name": "아포스티유 발급 대행 | 재외동포청(구 외교부)·법무부 아포스티유 대행 · 도큐원 DocuOne",
+    "inLanguage": "ko-KR",
+    "dateModified": "2027-01-01",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://docuone.kr/#website",
+      "url": "https://docuone.kr/",
+      "name": "도큐원 DocuOne"
+    }
   },
   "provider": {
     "@type": "ProfessionalService",
@@ -96,13 +114,15 @@
   "@type": "FAQPage",
   "@id": "https://docuone.kr/apostille.html#faq",
   "name": "아포스티유 발급 대행 자주 묻는 질문",
+  "inLanguage": "ko-KR",
+  "isPartOf": { "@id": "https://docuone.kr/apostille.html" },
   "mainEntity": [
     {
       "@type": "Question",
       "name": "아포스티유와 대사관 인증(영사확인)은 무엇이 다른가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아포스티유는 협약에 가입한 국가들 사이에서 쓰는 인증으로, 발급 국가가 지정한 기관이 문서에 아포스티유 증명서를 붙여 주면 상대국 대사관을 거치지 않고 제출할 수 있습니다. 대사관 인증(영사확인)은 협약에 가입하지 않은 국가에 제출할 때 외교부 영사확인과 주한 대사관 인증의 두 단계를 거치는 방식입니다. 기준은 발급국이 아니라 어느 나라에 제출하느냐입니다."
+        "text": "아포스티유는 협약에 가입한 국가들 사이에서 쓰는 인증으로, 발급 국가가 지정한 기관이 문서에 아포스티유 증명서를 붙여 주면 상대국 대사관을 거치지 않고 제출할 수 있습니다. 대사관 인증(영사확인)은 협약에 가입하지 않은 국가에 제출할 때 재외동포청(구 외교부) 영사확인과 주한 대사관 인증의 두 단계를 거치는 방식입니다. 기준은 발급국이 아니라 어느 나라에 제출하느냐입니다."
       }
     },
     {
@@ -110,7 +130,7 @@
       "name": "공문서와 공증문서는 각각 어디서 발급받나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "가족관계증명서·학위증명서·범죄경력증명서 같은 공문서는 외교부에서, 공증받은 위임장·계약서 같은 공증문서·사문서는 법무부에서 발급받습니다. 문서 종류에 따라 접수처가 다르므로 접수 전에 확인합니다."
+        "text": "가족관계증명서·학위증명서·범죄경력증명서 같은 공문서는 재외동포청(구 외교부)에서, 공증받은 위임장·계약서 같은 공증문서·사문서는 법무부에서 발급받습니다. 문서 종류에 따라 접수처가 다르므로 접수 전에 확인합니다."
       }
     },
     {
@@ -156,7 +176,7 @@
   ]
 }
   </script>
-  <title>아포스티유 발급 대행 | 외교부·법무부 아포스티유 대행 · 도큐원 DocuOne</title>
+  <title>아포스티유 발급 대행 | 재외동포청(구 외교부)·법무부 아포스티유 대행 · 도큐원 DocuOne</title>
   <link rel="icon" type="image/png" href="logo-seal.png" />
   <style>
     /*
@@ -2443,7 +2463,7 @@
             </div>
             <ul class="hero-facts">
             <li><strong>통상 2~4영업일</strong><span>예상 소요 (기관 일정에 따라 상이)</span></li>
-            <li><strong>외교부 · 법무부</strong><span>문서 종류별 발급처</span></li>
+            <li><strong>재외동포청 · 법무부</strong><span>문서 종류별 발급처</span></li>
             <li><strong>약 20년</strong><span>서류 대행 현장 경력</span></li>
             </ul>
           </div>
@@ -2464,7 +2484,7 @@
             </li>
             <li>
               <b>02</b>
-              <div><strong>공문서</strong><span>외교부에서 발급</span></div>
+              <div><strong>공문서</strong><span>재외동포청에서 발급</span></div>
               <svg class="dossier-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
             </li>
             <li>
@@ -2502,7 +2522,7 @@
           <div class="prose" data-reveal>
             <p>아포스티유(Apostille)는 1961년 헤이그에서 맺은 <strong>아포스티유 협약</strong>에 가입한 국가들 사이에서 쓰는 공문서 인증 제도입니다. 한국은 2007년 7월부터 시행하고 있고, 현재 전 세계 130여 개국이 참여하고 있습니다.</p>
             <p>발급 국가가 지정한 기관이 문서에 아포스티유 증명서를 붙여 주면, 상대국 대사관을 거치지 않고 바로 제출할 수 있습니다. 대사관 일정을 기다릴 필요가 없어 절차가 짧고, 보통 2~4영업일이면 마무리됩니다.</p>
-            <p>국내에서는 문서 종류에 따라 발급처가 나뉩니다. 가족관계증명서·학위증명서·범죄경력증명서 같은 <strong>공문서는 외교부</strong>, 공증받은 위임장·계약서 같은 <strong>공증문서·사문서는 법무부</strong>에서 발급받습니다.</p>
+            <p>국내에서는 문서 종류에 따라 발급처가 나뉩니다. 가족관계증명서·학위증명서·범죄경력증명서 같은 <strong>공문서는 재외동포청(구 외교부)</strong>, 공증받은 위임장·계약서 같은 <strong>공증문서·사문서는 법무부</strong>에서 발급받습니다.</p>
             <p>아포스티유는 문서의 서명과 직인이 발급 기관의 것이 맞다는 점을 확인해 주는 제도입니다. 접수 전에 제출처가 요구하는 아포스티유 종류와 문구를 함께 확인합니다.</p>
           </div>
           <aside class="side-card" data-reveal>
@@ -2511,7 +2531,7 @@
               <dt>제도</dt><dd>1961년 헤이그 아포스티유 협약</dd>
               <dt>국내 시행</dt><dd>2007년 7월부터</dd>
               <dt>참여 국가</dt><dd>전 세계 130여 개국</dd>
-              <dt>발급처</dt><dd>공문서 외교부 · 공증문서·사문서 법무부</dd>
+              <dt>발급처</dt><dd>공문서 재외동포청 · 공증문서·사문서 법무부</dd>
               <dt>통상 소요</dt><dd>2~4영업일</dd>
             </dl>
           </aside>
@@ -2527,7 +2547,7 @@
         </div>
         <div class="trans-grid" data-reveal>
           <article class="trans-card">
-            <h3>공문서 → 외교부</h3>
+            <h3>공문서 → 재외동포청</h3>
             <p>가족관계·기본·혼인관계증명서, 학위·졸업·성적증명서, 범죄경력증명서, 사업자등록증명, 법인등기부등본, 등기사항전부증명서, 건축물대장, 출입국 관련 증명 등</p>
           </article>
           <article class="trans-card">
@@ -2554,13 +2574,13 @@
             <p>복잡해 보여도 판단 기준은 하나입니다. <strong>어느 나라에 낼 서류인지</strong>가 기준이지, 서류를 어느 나라에서 만들었는지가 기준이 아닙니다.</p>
             <ul>
               <li><strong>협약국(아포스티유)</strong> — 미국·일본·영국·호주·캐나다·독일·프랑스·중국·인도·인도네시아·필리핀·싱가포르·사우디아라비아·베트남 등. 베트남은 2026년 9월 11일 협약이 발효되었습니다.</li>
-              <li><strong>협약 밖 국가(대사관 인증)</strong> — 아랍에미리트(UAE)·카타르·쿠웨이트·말레이시아·이집트·대만 등. 태국은 2027년 2월 28일 협약 발효 예정이라, 그 전까지는 외교부 영사확인과 주한 태국 대사관 인증을 받아야 합니다.</li>
+              <li><strong>협약 밖 국가(대사관 인증)</strong> — 아랍에미리트(UAE)·카타르·쿠웨이트·말레이시아·이집트·대만 등. 태국은 2027년 2월 28일 협약 발효 예정이라, 그 전까지는 재외동포청 영사확인과 주한 태국 대사관 인증을 받아야 합니다.</li>
             </ul>
             <p>협약 가입 현황은 계속 바뀝니다. 오래된 정보로 판단하지 마시고, 제출 직전에 확인하시는 것이 안전합니다.</p>
           </div>
           <aside class="side-card" data-reveal>
             <h3>협약 밖 국가에 제출하시나요?</h3>
-            <p class="notice"><strong>대사관 인증(영사확인)</strong> — 외교부 영사확인 후 주한 대사관 인증을 받는 두 단계 절차입니다. 국가별 요구 양식과 예약 방식까지 확인해 진행합니다.</p>
+            <p class="notice"><strong>대사관 인증(영사확인)</strong> — 재외동포청 영사확인 후 주한 대사관 인증을 받는 두 단계 절차입니다. 국가별 요구 양식과 예약 방식까지 확인해 진행합니다.</p>
             <div class="link-list mt-20">
               <a href="embassy.html"><span>대사관 인증 · 영사확인 대행</span><span>자세히 보기 →</span></a>
             </div>
@@ -2573,8 +2593,8 @@
               <tr><th scope="col">구분</th><th scope="col">대상 국가 예시</th><th scope="col">진행 절차</th></tr>
             </thead>
             <tbody>
-              <tr><td>아포스티유 협약국</td><td>미국·일본·영국·호주·캐나다·독일·프랑스·중국·인도·인도네시아·필리핀·싱가포르·사우디아라비아·베트남 등</td><td>외교부 또는 법무부 아포스티유</td></tr>
-              <tr><td>협약 밖 국가</td><td>아랍에미리트·카타르·쿠웨이트·말레이시아·이집트·대만 등 (태국은 2027년 2월 28일 발효 예정)</td><td>외교부 영사확인 → 주한 대사관 인증</td></tr>
+              <tr><td>아포스티유 협약국</td><td>미국·일본·영국·호주·캐나다·독일·프랑스·중국·인도·인도네시아·필리핀·싱가포르·사우디아라비아·베트남 등</td><td>재외동포청 또는 법무부 아포스티유</td></tr>
+              <tr><td>협약 밖 국가</td><td>아랍에미리트·카타르·쿠웨이트·말레이시아·이집트·대만 등 (태국은 2027년 2월 28일 발효 예정)</td><td>재외동포청 영사확인 → 주한 대사관 인증</td></tr>
             </tbody>
           </table>
           <p class="hours-note">2026년 12월 기준입니다. 협약 가입 현황은 바뀔 수 있어 제출 직전에 확인하시는 것이 안전합니다.</p>
@@ -2609,7 +2629,7 @@
             <span class="step-no" aria-hidden="true">3</span>
             <div>
               <h3>아포스티유 접수</h3>
-              <p>공문서는 외교부, 공증문서·사문서는 법무부에 접수합니다.</p>
+              <p>공문서는 재외동포청, 공증문서·사문서는 법무부에 접수합니다.</p>
               <span class="step-time">2~4영업일</span>
             </div>
           </li>
@@ -2673,13 +2693,13 @@
         <details class="faq-item">
           <summary>아포스티유와 대사관 인증(영사확인)은 무엇이 다른가요?</summary>
           <div class="faq-answer">
-            <p>아포스티유는 협약에 가입한 국가들 사이에서 쓰는 인증으로, 발급 국가가 지정한 기관이 문서에 아포스티유 증명서를 붙여 주면 상대국 대사관을 거치지 않고 제출할 수 있습니다. 대사관 인증(영사확인)은 협약에 가입하지 않은 국가에 제출할 때 외교부 영사확인과 주한 대사관 인증의 두 단계를 거치는 방식입니다. 기준은 발급국이 아니라 어느 나라에 제출하느냐입니다.</p>
+            <p>아포스티유는 협약에 가입한 국가들 사이에서 쓰는 인증으로, 발급 국가가 지정한 기관이 문서에 아포스티유 증명서를 붙여 주면 상대국 대사관을 거치지 않고 제출할 수 있습니다. 대사관 인증(영사확인)은 협약에 가입하지 않은 국가에 제출할 때 재외동포청(구 외교부) 영사확인과 주한 대사관 인증의 두 단계를 거치는 방식입니다. 기준은 발급국이 아니라 어느 나라에 제출하느냐입니다.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary>공문서와 공증문서는 각각 어디서 발급받나요?</summary>
           <div class="faq-answer">
-            <p>가족관계증명서·학위증명서·범죄경력증명서 같은 공문서는 외교부에서, 공증받은 위임장·계약서 같은 공증문서·사문서는 법무부에서 발급받습니다. 문서 종류에 따라 접수처가 다르므로 접수 전에 확인합니다.</p>
+            <p>가족관계증명서·학위증명서·범죄경력증명서 같은 공문서는 재외동포청(구 외교부)에서, 공증받은 위임장·계약서 같은 공증문서·사문서는 법무부에서 발급받습니다. 문서 종류에 따라 접수처가 다르므로 접수 전에 확인합니다.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -2726,7 +2746,7 @@
           <a class="related-card" href="embassy.html">
             <span class="rc-no">02 · Consular Legalization</span>
             <h3>대사관 인증 · 영사확인 대행</h3>
-            <p>아포스티유 협약 밖 국가에 제출할 서류의 외교부 영사확인과 주한 대사관 인증을 대행합니다.</p>
+            <p>아포스티유 협약 밖 국가에 제출할 서류의 재외동포청 영사확인과 주한 대사관 인증을 대행합니다.</p>
             <span class="rc-more">자세히 보기 →</span>
           </a>
           <a class="related-card" href="notarization.html">

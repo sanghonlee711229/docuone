@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!--
+    [AI·검색 정본 작성 규칙 — 유지보수 체크리스트]
+    ① 맨 위 3줄 요약: 페이지 첫머리에 핵심 결론을 3줄 이내로 먼저 제시한다.
+    ② 표: 수수료·기간·국가 구분처럼 비교가 필요한 정보는 표로 정리한다.
+    ③ Q&A: 본문에 실제로 보이는 질문·답변과 FAQPage JSON-LD를 100% 일치시킨다(허위 리뷰·별점·가격·인증 문구 금지).
+    ④ 공식 출처: 제도·발효일 같은 사실은 공식 기관(재외동포청·법무부·HCCH 등)과 기준일을 함께 밝힌다.
+    ※ 수정 시 llms.txt · sitemap.xml(lastmod) · robots.txt도 함께 갱신한다.
+  -->
   <meta name="theme-color" content="#14452F" />
-  <meta name="description" content="아포스티유 협약에 가입하지 않은 국가에 제출할 서류의 외교부 영사확인과 주한 대사관 인증을 대행합니다. 국가별 요구 양식·예약 방식 확인부터 접수·수령까지 원스톱으로 진행합니다. 상담 010-2368-6857" />
+  <meta name="description" content="아포스티유 협약에 가입하지 않은 국가에 제출할 서류의 재외동포청(구 외교부) 영사확인과 주한 대사관 인증을 대행합니다. 국가별 요구 양식·예약 방식 확인부터 접수·수령까지 원스톱으로 진행합니다. 상담 010-2368-6857" />
   <meta property="og:title" content="대사관 인증 · 영사확인 대행 · 도큐원 DocuOne" />
-  <meta property="og:description" content="아포스티유 협약 미가입국 제출 서류의 외교부 영사확인과 주한 대사관 인증을 두 단계로 대행합니다. 국가별 요구 양식·예약 방식 확인부터 접수까지." />
+  <meta property="og:description" content="아포스티유 협약 미가입국 제출 서류의 재외동포청(구 외교부) 영사확인과 주한 대사관 인증을 두 단계로 대행합니다. 국가별 요구 양식·예약 방식 확인부터 접수까지." />
   <link rel="canonical" href="https://docuone.kr/embassy.html" />
   <link rel="alternate" hreflang="ko" href="https://docuone.kr/embassy.html" />
   <link rel="alternate" hreflang="en" href="https://docuone.kr/en/embassy.html" />
@@ -20,7 +28,7 @@
   <meta property="og:image:alt" content="도큐원 DocuOne 로고" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="대사관 인증 · 영사확인 대행 · 도큐원 DocuOne" />
-  <meta name="twitter:description" content="아포스티유 협약 미가입국 제출 서류의 외교부 영사확인과 주한 대사관 인증을 두 단계로 대행합니다. 국가별 요구 양식·예약 방식 확인부터 접수까지." />
+  <meta name="twitter:description" content="아포스티유 협약 미가입국 제출 서류의 재외동포청(구 외교부) 영사확인과 주한 대사관 인증을 두 단계로 대행합니다. 국가별 요구 양식·예약 방식 확인부터 접수까지." />
   <meta name="twitter:image" content="https://docuone.kr/logo.png" />
   <meta name="twitter:image:alt" content="도큐원 DocuOne 로고" />
   <script type="application/ld+json">
@@ -30,11 +38,21 @@
   "@id": "https://docuone.kr/embassy.html#service",
   "name": "대사관 인증 · 영사확인 대행",
   "serviceType": "대사관 인증 · 영사확인 대행",
-  "description": "아포스티유 협약에 가입하지 않은 국가에 제출할 서류의 외교부 영사확인과 주한 대사관(영사) 인증을 대행합니다. 국가별 요구 양식·예약 방식·대리 접수 가능 여부를 확인하고 접수부터 수령까지 진행합니다.",
+  "description": "아포스티유 협약에 가입하지 않은 국가에 제출할 서류의 재외동포청(구 외교부) 영사확인과 주한 대사관(영사) 인증을 대행합니다. 국가별 요구 양식·예약 방식·대리 접수 가능 여부를 확인하고 접수부터 수령까지 진행합니다.",
   "url": "https://docuone.kr/embassy.html",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://docuone.kr/embassy.html"
+    "@id": "https://docuone.kr/embassy.html",
+    "url": "https://docuone.kr/embassy.html",
+    "name": "대사관 인증 · 영사확인 대행 | 비협약국 제출 서류 인증 · 도큐원 DocuOne",
+    "inLanguage": "ko-KR",
+    "dateModified": "2027-01-01",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://docuone.kr/#website",
+      "url": "https://docuone.kr/",
+      "name": "도큐원 DocuOne"
+    }
   },
   "provider": {
     "@type": "ProfessionalService",
@@ -96,6 +114,8 @@
   "@type": "FAQPage",
   "@id": "https://docuone.kr/embassy.html#faq",
   "name": "대사관 인증 · 영사확인 대행 자주 묻는 질문",
+  "inLanguage": "ko-KR",
+  "isPartOf": { "@id": "https://docuone.kr/embassy.html" },
   "mainEntity": [
     {
       "@type": "Question",
@@ -110,15 +130,15 @@
       "name": "태국과 베트남은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "베트남은 2026년 9월 11일 협약이 발효되어 아포스티유로 진행할 수 있습니다. 태국은 2027년 2월 28일 발효 예정이라, 그 전까지는 외교부 영사확인과 주한 태국 대사관 인증을 받아야 합니다."
+        "text": "베트남은 2026년 9월 11일 협약이 발효되어 아포스티유로 진행할 수 있습니다. 태국은 2027년 2월 28일 발효 예정이라, 그 전까지는 재외동포청(구 외교부) 영사확인과 주한 태국 대사관 인증을 받아야 합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "외교부 영사확인 없이 대사관 인증만 받을 수 있나요?",
+      "name": "재외동포청 영사확인 없이 대사관 인증만 받을 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "기본 순서는 외교부 영사확인을 먼저 받은 뒤, 그 문서에 대해 주한 대사관 인증을 받는 것입니다. 다만 대사관별로 요구 방식이 다를 수 있어 접수 전에 확인합니다."
+        "text": "기본 순서는 재외동포청 영사확인을 먼저 받은 뒤, 그 문서에 대해 주한 대사관 인증을 받는 것입니다. 다만 대사관별로 요구 방식이 다를 수 있어 접수 전에 확인합니다."
       }
     },
     {
@@ -2433,7 +2453,7 @@
           <div class="hero-copy">
             <p class="page-kicker">02 · Consular Legalization</p>
             <h1>대사관 인증 ·<br /><span class="hl">영사확인 대행</span></h1>
-            <p class="hero-desc">아포스티유 협약에 가입하지 않은 국가에 제출할 서류는 아포스티유를 받아도 인정되지 않습니다. 외교부 영사확인과 주한 대사관(영사) 인증의 두 단계를, 국가별 기준에 맞춰 한 번에 대행합니다.</p>
+            <p class="hero-desc">아포스티유 협약에 가입하지 않은 국가에 제출할 서류는 아포스티유를 받아도 인정되지 않습니다. 재외동포청(구 외교부) 영사확인과 주한 대사관(영사) 인증의 두 단계를, 국가별 기준에 맞춰 한 번에 대행합니다.</p>
             <div class="hero-actions">
               <a class="btn btn-gold" href="/#contact">상담·견적 문의하기</a>
               <a class="btn btn-ghost" href="tel:010-2368-6857">
@@ -2443,7 +2463,7 @@
             </div>
             <ul class="hero-facts">
             <li><strong>통상 1~2주</strong><span>예상 소요 (국가별 상이)</span></li>
-            <li><strong>2단계</strong><span>외교부 영사확인 → 대사관 인증</span></li>
+            <li><strong>2단계</strong><span>재외동포청 영사확인 → 대사관 인증</span></li>
             <li><strong>국가별 맞춤</strong><span>요구 양식·예약 방식 확인</span></li>
             </ul>
           </div>
@@ -2459,7 +2479,7 @@
             <ul class="dossier-list">
             <li>
               <b>01</b>
-              <div><strong>진행 순서</strong><span>외교부 영사확인 후 주한 대사관 인증</span></div>
+              <div><strong>진행 순서</strong><span>재외동포청 영사확인 후 주한 대사관 인증</span></div>
               <svg class="dossier-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
             </li>
             <li>
@@ -2500,8 +2520,8 @@
         </div>
         <div class="split">
           <div class="prose" data-reveal>
-            <p>아포스티유 협약에 가입하지 않은 나라에 내는 서류는 아포스티유를 받아도 인정되지 않습니다. 대신 두 단계를 거칩니다. 먼저 <strong>외교부에서 영사확인</strong>을 받고, 그다음 <strong>주한 그 나라 대사관(영사)의 인증</strong>을 받습니다.</p>
-            <p>영사확인은 외교부가 국내에서 발급된 문서의 서명과 직인을 확인하는 절차이고, 대사관 인증은 그 문서를 제출받을 주한 대사관이 다시 확인하는 절차입니다.</p>
+            <p>아포스티유 협약에 가입하지 않은 나라에 내는 서류는 아포스티유를 받아도 인정되지 않습니다. 대신 두 단계를 거칩니다. 먼저 <strong>재외동포청에서 영사확인</strong>을 받고, 그다음 <strong>주한 그 나라 대사관(영사)의 인증</strong>을 받습니다.</p>
+            <p>영사확인은 재외동포청이 국내에서 발급된 문서의 서명과 직인을 확인하는 절차이고, 대사관 인증은 그 문서를 제출받을 주한 대사관이 다시 확인하는 절차입니다.</p>
             <p>나라마다 요구 서류와 인증 문구, 접수 방식이 조금씩 다르고, 사전 예약이나 대리 접수 제한을 두는 곳도 있습니다. 그래서 제출 국가를 먼저 확인하고, 해당 대사관의 최신 기준에 맞춰 진행하는 것이 중요합니다.</p>
             <p>기간은 통상 1~2주 정도이며, 대사관 접수 일정에 따라 더 길어질 수 있습니다.</p>
           </div>
@@ -2509,7 +2529,7 @@
             <h3>한눈에 보기</h3>
             <dl class="spec-dl">
               <dt>대상</dt><dd>아포스티유 협약 미가입국에 제출할 서류</dd>
-              <dt>제1단계</dt><dd>외교부 영사확인</dd>
+              <dt>제1단계</dt><dd>재외동포청 영사확인</dd>
               <dt>제2단계</dt><dd>주한 대사관(영사) 인증</dd>
               <dt>예상 소요</dt><dd>통상 1~2주 (대사관 일정에 따라 상이)</dd>
             </dl>
@@ -2531,7 +2551,7 @@
           </article>
           <article class="trans-card">
             <h3>태국 — 2027년 2월 28일 발효 예정</h3>
-            <p>태국은 2027년 2월 28일 아포스티유 협약이 발효될 예정입니다. 그 전까지는 외교부 영사확인과 주한 태국 대사관 인증을 받아야 합니다.</p>
+            <p>태국은 2027년 2월 28일 아포스티유 협약이 발효될 예정입니다. 그 전까지는 재외동포청 영사확인과 주한 태국 대사관 인증을 받아야 합니다.</p>
           </article>
           <article class="trans-card">
             <h3>베트남 — 2026년 9월 11일 협약 발효</h3>
@@ -2582,7 +2602,7 @@
           </article>
           <article class="trans-card">
             <h3>번역 · 공증 순서</h3>
-            <p>번역 → 번역공증 → 외교부 영사확인 → 대사관 인증 순서가 기본입니다. 나라에 따라 번역문에도 확인이 필요합니다.</p>
+            <p>번역 → 번역공증 → 재외동포청 영사확인 → 대사관 인증 순서가 기본입니다. 나라에 따라 번역문에도 확인이 필요합니다.</p>
           </article>
           <article class="trans-card">
             <h3>발급일 기한</h3>
@@ -2600,7 +2620,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>대사관 인증 진행 절차</h2>
-          <p>외교부 영사확인부터 주한 대사관 인증, 최종 수령까지 한 사람이 책임지고 진행합니다.</p>
+          <p>재외동포청 영사확인부터 주한 대사관 인증, 최종 수령까지 한 사람이 책임지고 진행합니다.</p>
         </div>
         <ol class="steps">
           <li class="step" data-reveal>
@@ -2622,9 +2642,9 @@
           <li class="step" data-reveal>
             <span class="step-no" aria-hidden="true">3</span>
             <div>
-              <h3>외교부 영사확인</h3>
-              <p>외교부에 영사확인을 접수합니다.</p>
-              <span class="step-time">외교부 일정에 따름</span>
+              <h3>재외동포청 영사확인</h3>
+              <p>재외동포청에 영사확인을 접수합니다.</p>
+              <span class="step-time">재외동포청 일정에 따름</span>
             </div>
           </li>
           <li class="step" data-reveal>
@@ -2677,13 +2697,13 @@
         <details class="faq-item">
           <summary>태국과 베트남은 어떻게 되나요?</summary>
           <div class="faq-answer">
-            <p>베트남은 2026년 9월 11일 협약이 발효되어 아포스티유로 진행할 수 있습니다. 태국은 2027년 2월 28일 발효 예정이라, 그 전까지는 외교부 영사확인과 주한 태국 대사관 인증을 받아야 합니다.</p>
+            <p>베트남은 2026년 9월 11일 협약이 발효되어 아포스티유로 진행할 수 있습니다. 태국은 2027년 2월 28일 발효 예정이라, 그 전까지는 재외동포청(구 외교부) 영사확인과 주한 태국 대사관 인증을 받아야 합니다.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>외교부 영사확인 없이 대사관 인증만 받을 수 있나요?</summary>
+          <summary>재외동포청 영사확인 없이 대사관 인증만 받을 수 있나요?</summary>
           <div class="faq-answer">
-            <p>기본 순서는 외교부 영사확인을 먼저 받은 뒤, 그 문서에 대해 주한 대사관 인증을 받는 것입니다. 다만 대사관별로 요구 방식이 다를 수 있어 접수 전에 확인합니다.</p>
+            <p>기본 순서는 재외동포청 영사확인을 먼저 받은 뒤, 그 문서에 대해 주한 대사관 인증을 받는 것입니다. 다만 대사관별로 요구 방식이 다를 수 있어 접수 전에 확인합니다.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -2724,7 +2744,7 @@
           <a class="related-card" href="apostille.html">
             <span class="rc-no">01 · Apostille</span>
             <h3>아포스티유 발급 대행</h3>
-            <p>아포스티유 협약국에 제출할 공문서·공증문서의 아포스티유를 외교부·법무부 접수로 대행합니다.</p>
+            <p>아포스티유 협약국에 제출할 공문서·공증문서의 아포스티유를 재외동포청·법무부 접수로 대행합니다.</p>
             <span class="rc-more">자세히 보기 →</span>
           </a>
           <a class="related-card" href="notarization.html">
